@@ -93,57 +93,47 @@ const rows: DataCell[][] = capabilities.map(({ entry }) => [
   description={t("about.subtitle")}
 >
   <Section space="lg">
-    <h1
-      class="text-display-l font-display text-ink m-0 wrap-break-word hyphens-manual"
-    >
+    <h1 class="text-display-l font-display text-ink m-0 wrap-break-word hyphens-manual">
       {t("about.title")}
     </h1>
   </Section>
 
   <Section space="sm">
-    {
-      /*
-       * The claim on the left, the evidence on the right. The sentence used to
-       * sit under the page title, where it was read once and scrolled past;
-       * beside the paragraphs that back it up it stays on screen for as long
-       * as they take to read, which is the whole reason to say it first.
-       */
-    }
+    {/*
+     * The claim on the left, the evidence on the right. The sentence used to
+     * sit under the page title, where it was read once and scrolled past;
+     * beside the paragraphs that back it up it stays on screen for as long
+     * as they take to read, which is the whole reason to say it first.
+     */}
     <ReadingColumns>
       <div slot="aside" class="flex flex-col gap-7 max-md:mb-2">
-        {
-          /* 1.05 rather than the display step's 0.95: over four lines on a
-             phone the ascenders nearly met the descenders above them. */
-        }
-        <p
-          class="text-display-s font-display text-ink m-0 leading-[1.05] text-balance"
-        >
+        {/* 1.05 rather than the display step's 0.95: over four lines on a
+             phone the ascenders nearly met the descenders above them. */}
+        <p class="text-display-s font-display text-ink m-0 leading-[1.05] text-balance">
           {t("about.subtitle")}
         </p>
 
-        {
-          /*
-           * The face goes beside the claim rather than in a band of its own.
-           * The page used to hold a full-bleed slot for it, and the only
-           * photograph is a 720 square, which cannot fill a window without
-           * going soft. A 4:5 crop of that square is 576 pixels wide, so 360
-           * on screen is 1.6 pixels to every one drawn, inside the two-thirds
-           * rule the screenshots are held to.
-           *
-           * 240 wide on a phone. Across the full width it was 342 × 427, half
-           * a screen, and the bio under it started on the second one. The face
-           * does not need the width to be seen.
-           *
-           * Monochrome because the original is warm wood and a navy shirt,
-           * and on a page whose one bright colour is lime, a second set of
-           * colours competes with it. Square, because it is content rather
-           * than a panel.
-           *
-           * Loaded eagerly. Its top edge is inside the first screen at most
-           * sizes, and a lazy image there only starts to load after layout,
-           * which is late for something already in view.
-           */
-        }
+        {/*
+         * The face goes beside the claim rather than in a band of its own.
+         * The page used to hold a full-bleed slot for it, and the only
+         * photograph is a 720 square, which cannot fill a window without
+         * going soft. A 4:5 crop of that square is 576 pixels wide, so 360
+         * on screen is 1.6 pixels to every one drawn, inside the two-thirds
+         * rule the screenshots are held to.
+         *
+         * 240 wide on a phone. Across the full width it was 342 × 427, half
+         * a screen, and the bio under it started on the second one. The face
+         * does not need the width to be seen.
+         *
+         * Monochrome because the original is warm wood and a navy shirt,
+         * and on a page whose one bright colour is lime, a second set of
+         * colours competes with it. Square, because it is content rather
+         * than a panel.
+         *
+         * Loaded eagerly. Its top edge is inside the first screen at most
+         * sizes, and a lazy image there only starts to load after layout,
+         * which is late for something already in view.
+         */}
         <Image
           src={portrait}
           alt={t("about.portraitAlt")}
@@ -158,11 +148,9 @@ const rows: DataCell[][] = capabilities.map(({ entry }) => [
       </div>
 
       <div class="flex flex-col gap-5">
-        {
-          bio.map((paragraph) => (
-            <p class="text-read text-ink m-0 text-pretty">{paragraph}</p>
-          ))
-        }
+        {bio.map((paragraph) => (
+          <p class="text-read text-ink m-0 text-pretty">{paragraph}</p>
+        ))}
       </div>
     </ReadingColumns>
   </Section>
@@ -172,37 +160,33 @@ const rows: DataCell[][] = capabilities.map(({ entry }) => [
       label={t("about.historyLabel")}
       description={t("about.historyDescription")}
     />
-    {
-      chapters.map((chapter) => (
-        <>
-          {chapter.label && (
-            <h3 class="text-label text-section-muted m-0 mt-8 uppercase">
-              {chapter.label}
-            </h3>
-          )}
-          <ol
-            class:list={["m-0 list-none p-0", chapter.label ? "mt-4" : "mt-7"]}
-          >
-            {chapter.rows.map(({ entry, step }) => (
-              <TimelineRow
-                {lang}
-                {step}
-                steps={experience.length}
-                period={{
-                  start: entry.data.start,
-                  end: entry.data.end,
-                  ongoing: entry.data.ongoing,
-                }}
-                kind={entry.data.kind}
-                role={entry.data.role}
-                company={entry.data.company}
-                description={entry.data.description}
-              />
-            ))}
-          </ol>
-        </>
-      ))
-    }
+    {chapters.map((chapter) => (
+      <>
+        {chapter.label && (
+          <h3 class="text-label text-section-muted m-0 mt-8 uppercase">
+            {chapter.label}
+          </h3>
+        )}
+        <ol class:list={["m-0 list-none p-0", chapter.label ? "mt-4" : "mt-7"]}>
+          {chapter.rows.map(({ entry, step }) => (
+            <TimelineRow
+              {lang}
+              {step}
+              steps={experience.length}
+              period={{
+                start: entry.data.start,
+                end: entry.data.end,
+                ongoing: entry.data.ongoing,
+              }}
+              kind={entry.data.kind}
+              role={entry.data.role}
+              company={entry.data.company}
+              description={entry.data.description}
+            />
+          ))}
+        </ol>
+      </>
+    ))}
   </Section>
 
   <Section field="surface" space="md">
@@ -213,26 +197,20 @@ const rows: DataCell[][] = capabilities.map(({ entry }) => [
     <DataTable {columns} {rows} class="mt-7" />
   </Section>
 
-  {
-    /*
-     * What is being learned right now, kept to one line. It is the section
-     * that says the trajectory is deliberate rather than claimed, and the
-     * moment it becomes a paragraph it stops being believable.
-     */
-  }
+  {/*
+   * What is being learned right now, kept to one line. It is the section
+   * that says the trajectory is deliberate rather than claimed, and the
+   * moment it becomes a paragraph it stops being believable.
+   */}
   <Section space="sm">
     <SectionHeader
       label={t("about.nowLabel")}
       description={t("about.nowDescription")}
     />
-    {
-      /* 1.4 rather than the heading step's 1.2. It runs to ten lines on a
+    {/* 1.4 rather than the heading step's 1.2. It runs to ten lines on a
          phone, and a light weight over that many lines needs more air than a
-         heading does. */
-    }
-    <p
-      class="text-h-m font-display max-w-measure mt-7 leading-[1.4] text-pretty"
-    >
+         heading does. */}
+    <p class="text-h-m font-display max-w-measure mt-7 leading-[1.4] text-pretty">
       {t("about.now")}
     </p>
   </Section>

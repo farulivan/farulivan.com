@@ -50,12 +50,10 @@ const rows: DataCell[][] = posts.map((post) => [
 ])
 ---
 
-{
-  posts.length === 0 ? (
-    <p class="text-ui text-section-muted border-section-rule border-t py-8">
-      {t("writing.empty")}
-    </p>
-  ) : (
-    <DataTable {columns} {rows} class={className} />
-  )
-}
+{posts.length === 0 ? (
+  <p class="text-ui text-section-muted border-section-rule border-t py-8">
+    {t("writing.empty")}
+  </p>
+) : (
+  <DataTable {columns} {rows} class={className} />
+)}

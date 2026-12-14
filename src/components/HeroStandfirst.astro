@@ -94,21 +94,19 @@ const snippet: { text: string; kind: keyof typeof ink }[] = [
 ]
 ---
 
-{
-  /*
-   * Both states share one grid cell, so the box is as tall as the taller of
-   * the two and nothing below it moves as they swap. They are centred in that
-   * cell rather than top-aligned: the code is the taller of the two, and a
-   * one-line sentence pinned to the top of a three-line box reads as though it
-   * slipped upwards when the two swap.
-   *
-   * `@container` lets the snippet size itself against this box rather than the
-   * window, which is what makes the one-line fit exact rather than tuned.
-   *
-   * Both halves start at zero opacity, and each is turned on by the state the
-   * script writes here — so one fades out as the other fades in.
-   */
-}
+{/*
+ * Both states share one grid cell, so the box is as tall as the taller of
+ * the two and nothing below it moves as they swap. They are centred in that
+ * cell rather than top-aligned: the code is the taller of the two, and a
+ * one-line sentence pinned to the top of a three-line box reads as though it
+ * slipped upwards when the two swap.
+ *
+ * `@container` lets the snippet size itself against this box rather than the
+ * window, which is what makes the one-line fit exact rather than tuned.
+ *
+ * Both halves start at zero opacity, and each is turned on by the state the
+ * script writes here — so one fades out as the other fades in.
+ */}
 <div
   class:list={[
     "group @container grid *:col-start-1 *:row-start-1 *:m-0 *:self-center *:text-left",
@@ -118,75 +116,72 @@ const snippet: { text: string; kind: keyof typeof ink }[] = [
   data-standfirst
   {...rest}
 >
-  {
-    /*
-     * Sized so the snippet is exactly one line, derived rather than tuned.
-     *
-     * It is 121 characters, and the monospace here advances 0.602em each, so
-     * the line is 72.84em wide. A font size of a hundredth of the box divided
-     * by that makes the line exactly as wide as the box, at any width.
-     *
-     * Divided by 75 rather than 72.84, for two reasons. Sub-pixel rounding
-     * broke the line at 1440 with the exact figure, and the reader's operating
-     * system may not supply the same monospace this was measured against —
-     * they vary from about 0.55em to 0.6em a character. The headroom costs a
-     * couple of per cent of size and buys a line that does not wrap on a
-     * machine nobody here has.
-     *
-     * The floor is where one line stops being readable. One line survives
-     * down to a box of about 710px — a page of about 940 — and below that it
-     * would need type under 9.5px, so it wraps instead. 121 characters do not
-     * cross a phone at any size worth reading. The ceiling stops it growing into the
-     * sentence it sits under.
-     *
-     * `wrap-anywhere` is what makes wrapping safe: a long attribute value is
-     * one unbreakable word, and without it the line pushes past the edge
-     * instead of falling to the next.
-     *
-     * With no script, and for anyone who asked for less motion, this half is
-     * removed outright rather than hidden, so it cannot be read out or found
-     * by a page search.
-     */
-  }
+  {/*
+   * Sized so the snippet is exactly one line, derived rather than tuned.
+   *
+   * It is 121 characters, and the monospace here advances 0.602em each, so
+   * the line is 72.84em wide. A font size of a hundredth of the box divided
+   * by that makes the line exactly as wide as the box, at any width.
+   *
+   * Divided by 75 rather than 72.84, for two reasons. Sub-pixel rounding
+   * broke the line at 1440 with the exact figure, and the reader's operating
+   * system may not supply the same monospace this was measured against —
+   * they vary from about 0.55em to 0.6em a character. The headroom costs a
+   * couple of per cent of size and buys a line that does not wrap on a
+   * machine nobody here has.
+   *
+   * The floor is where one line stops being readable. One line survives
+   * down to a box of about 710px — a page of about 940 — and below that it
+   * would need type under 9.5px, so it wraps instead. 121 characters do not
+   * cross a phone at any size worth reading. The ceiling stops it growing into the
+   * sentence it sits under.
+   *
+   * `wrap-anywhere` is what makes wrapping safe: a long attribute value is
+   * one unbreakable word, and without it the line pushes past the edge
+   * instead of falling to the next.
+   *
+   * With no script, and for anyone who asked for less motion, this half is
+   * removed outright rather than hidden, so it cannot be read out or found
+   * by a page search.
+   */}
   <code
     class="ease-state duration-mid font-mono text-[clamp(9.5px,calc(100cqi/75),14px)] leading-[1.7] wrap-anywhere whitespace-pre-wrap opacity-0 transition-opacity group-not-data-sf-state:hidden group-data-[sf-state=holding-code]:opacity-100 group-data-[sf-state=typing]:opacity-100 motion-reduce:hidden"
     data-sf-code
-    >{
-      snippet.map((token) => (
-        <span class={ink[token.kind]} data-t>
-          {token.text}
-        </span>
-      ))
-    }<span
-      class="bg-ink inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] group-data-[sf-state=holding-code]:animate-[caret-blink_1s_steps(1,end)_infinite]"
-      data-sf-caret></span></code
   >
+    {snippet.map((token) => (
+      <span class={ink[token.kind]} data-t>
+        {token.text}
+      </span>
+    ))}
+    <span
+      class="bg-ink inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] group-data-[sf-state=holding-code]:animate-[caret-blink_1s_steps(1,end)_infinite]"
+      data-sf-caret
+    ></span>
+  </code>
 
-  {
-    /*
-     * The measure is set on the sentence rather than on the box around it:
-     * `ch` is relative to the element's own font size, and the box inherits
-     * the page's 16px while this is set at the display size. Measured from the
-     * box it came out about a third of the intended width and broke one line
-     * into three.
-     *
-     * Balancing the lines helps a two-line sentence on a wide screen and
-     * actively costs a line on a narrow one, where every line is already full.
-     *
-     * Set in capitals, which is why it is a step down from the display size
-     * the sentence-case version used: caps carry more weight per pixel, so the
-     * same presence costs less size. The tracking is opened for the same
-     * reason — letterforms that sit comfortably in a sentence close up when
-     * every one of them is a capital.
-     *
-     * A step smaller again below 768. On a phone the lettering is 81% of a
-     * narrow window, and at the heading size the line broke into three rows
-     * of capitals that outweighed the name above it. One step down, it
-     * reads as the caption to the name: two lines from about 375 wide, where
-     * "Frontend engineer ·" measures 274px in a 276px box, and one line from
-     * about 560.
-     */
-  }
+  {/*
+   * The measure is set on the sentence rather than on the box around it:
+   * `ch` is relative to the element's own font size, and the box inherits
+   * the page's 16px while this is set at the display size. Measured from the
+   * box it came out about a third of the intended width and broke one line
+   * into three.
+   *
+   * Balancing the lines helps a two-line sentence on a wide screen and
+   * actively costs a line on a narrow one, where every line is already full.
+   *
+   * Set in capitals, which is why it is a step down from the display size
+   * the sentence-case version used: caps carry more weight per pixel, so the
+   * same presence costs less size. The tracking is opened for the same
+   * reason — letterforms that sit comfortably in a sentence close up when
+   * every one of them is a capital.
+   *
+   * A step smaller again below 768. On a phone the lettering is 81% of a
+   * narrow window, and at the heading size the line broke into three rows
+   * of capitals that outweighed the name above it. One step down, it
+   * reads as the caption to the name: two lines from about 375 wide, where
+   * "Frontend engineer ·" measures 274px in a 276px box, and one line from
+   * about 560.
+   */}
   <p
     class="ease-state text-h-m md:text-h-l font-display text-ink duration-mid max-w-[40ch] tracking-[0.08em] uppercase opacity-0 transition-opacity group-not-data-sf-state:opacity-100 group-data-[sf-state=showing-text]:opacity-100 motion-reduce:opacity-100 motion-reduce:transition-none md:text-balance"
     data-sf-text

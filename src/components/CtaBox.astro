@@ -68,24 +68,18 @@ const {
     className
   )}
 >
-  {
-    /*
-     * The words reverse into the field's own colour as the fill reaches them.
-     * They keep pace with the fill rather than the border, so the change lands
-     * with the thing that causes it.
-     */
-  }
-  <span
-    class="text-label font-label group-hover/cta:text-section-field duration-slow ease-state uppercase transition-colors motion-reduce:transition-none"
-  >
+  {/*
+   * The words reverse into the field's own colour as the fill reaches them.
+   * They keep pace with the fill rather than the border, so the change lands
+   * with the thing that causes it.
+   */}
+  <span class="text-label font-label group-hover/cta:text-section-field duration-slow ease-state uppercase transition-colors motion-reduce:transition-none">
     {label}
     {external && externalLabel && <span class="sr-only"> {externalLabel}</span>}
   </span>
-  {
-    detail && (
-      <span class="text-micro text-section-muted group-hover/cta:text-section-field duration-slow ease-state uppercase transition-colors motion-reduce:transition-none">
-        {detail}
-      </span>
-    )
-  }
+  {detail && (
+    <span class="text-micro text-section-muted group-hover/cta:text-section-field duration-slow ease-state uppercase transition-colors motion-reduce:transition-none">
+      {detail}
+    </span>
+  )}
 </a>

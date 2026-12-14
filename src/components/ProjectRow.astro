@@ -79,93 +79,83 @@ const lead = figures.slice(0, 2)
   class={cn("group border-section-rule block border-b no-underline", className)}
 >
   <div class="gap-gutter grid items-center py-7 lg:grid-cols-2">
-    {
-      /*
-       * 16:10, the same shape a screenshot is captured at, so the cell is the
-       * same size whether there is an image in it or not and the list keeps
-       * its rhythm while the pictures are still being taken.
-       *
-       * The cell is a stage and the picture is mounted on it, inset by an even
-       * margin and edged with a hairline. Run to the edges, a capture of a
-       * white website had no edge on a white page, and every picture was
-       * shown at the full width of the cell, a size most captures do not have
-       * the pixels for. Inset, it is shown a tenth smaller and reads as a
-       * plate rather than as a hole in the page.
-       *
-       * The margin is a percentage, and padding percentages are taken from
-       * the width on all four sides, so it is the same distance all round.
-       * That leaves the frame a little wider than 16:10, and the picture is
-       * cropped from the top to fill it: what goes is the bottom fifteenth of
-       * the capture, the part of a page furthest from its opening.
-       */
-    }
+    {/*
+     * 16:10, the same shape a screenshot is captured at, so the cell is the
+     * same size whether there is an image in it or not and the list keeps
+     * its rhythm while the pictures are still being taken.
+     *
+     * The cell is a stage and the picture is mounted on it, inset by an even
+     * margin and edged with a hairline. Run to the edges, a capture of a
+     * white website had no edge on a white page, and every picture was
+     * shown at the full width of the cell, a size most captures do not have
+     * the pixels for. Inset, it is shown a tenth smaller and reads as a
+     * plate rather than as a hole in the page.
+     *
+     * The margin is a percentage, and padding percentages are taken from
+     * the width on all four sides, so it is the same distance all round.
+     * That leaves the frame a little wider than 16:10, and the picture is
+     * cropped from the top to fill it: what goes is the bottom fifteenth of
+     * the capture, the part of a page furthest from its opening.
+     */}
     <div
       class={cn("bg-section-stage aspect-[16/10] p-[5%]", flip && "lg:order-2")}
     >
-      {
-        screenshot ? (
-          <div
-            class="border-section-rule h-full w-full overflow-hidden border"
-            style={`view-transition-name: project-shot-${slug}`}
-          >
-            <Capture
-              src={screenshot.src}
-              phone={screenshot.phone}
-              alt={screenshot.alt}
-              widths={[640, 1024, 1600]}
-              sizes="(min-width: 1440px) 620px, (min-width: 1024px) 44vw, 90vw"
-              pictureClass="block h-full w-full"
-              class="duration-mid ease-state h-full w-full object-cover object-top transition-transform group-hover:scale-[1.02] motion-reduce:transition-none"
-            />
-          </div>
-        ) : (
-          /*
-           * Not a placeholder — a designed state. Some of this work is covered
-           * by an agreement and will never have a picture, and a blurred
-           * screenshot reads as a mistake where a type block reads as a
-           * decision. Set straight on the stage, so it holds the same place a
-           * picture would.
-           */
-          <div class="flex h-full w-full flex-col justify-end gap-3">
-            <span class="text-display-s font-display leading-none tracking-[-0.03em] wrap-break-word hyphens-manual">
-              {title}
-            </span>
-            <span class="text-label text-section-muted uppercase">
-              {stack.join(" · ")}
-            </span>
-          </div>
-        )
-      }
+      {screenshot ? (
+        <div
+          class="border-section-rule h-full w-full overflow-hidden border"
+          style={`view-transition-name: project-shot-${slug}`}
+        >
+          <Capture
+            src={screenshot.src}
+            phone={screenshot.phone}
+            alt={screenshot.alt}
+            widths={[640, 1024, 1600]}
+            sizes="(min-width: 1440px) 620px, (min-width: 1024px) 44vw, 90vw"
+            pictureClass="block h-full w-full"
+            class="duration-mid ease-state h-full w-full object-cover object-top transition-transform group-hover:scale-[1.02] motion-reduce:transition-none"
+          />
+        </div>
+      ) : (
+        /*
+         * Not a placeholder — a designed state. Some of this work is covered
+         * by an agreement and will never have a picture, and a blurred
+         * screenshot reads as a mistake where a type block reads as a
+         * decision. Set straight on the stage, so it holds the same place a
+         * picture would.
+         */
+        <div class="flex h-full w-full flex-col justify-end gap-3">
+          <span class="text-display-s font-display leading-none tracking-[-0.03em] wrap-break-word hyphens-manual">
+            {title}
+          </span>
+          <span class="text-label text-section-muted uppercase">
+            {stack.join(" · ")}
+          </span>
+        </div>
+      )}
     </div>
 
     <div class="lg:px-gutter flex flex-col gap-3">
-      {
-        /*
-         * The title leads, with nothing above it. A counter sat there once and
-         * a year before that. The year made the row read as a date first, and
-         * the counter, numbered across the full list, made the selected rows
-         * read 01, 02, 04. The work table lists the year, and the case study
-         * gives the dates in full.
-         */
-      }
-      <h3
-        class="text-h-l font-display m-0 wrap-break-word hyphens-manual decoration-1 underline-offset-4 group-hover:underline"
-      >
+      {/*
+       * The title leads, with nothing above it. A counter sat there once and
+       * a year before that. The year made the row read as a date first, and
+       * the counter, numbered across the full list, made the selected rows
+       * read 01, 02, 04. The work table lists the year, and the case study
+       * gives the dates in full.
+       */}
+      <h3 class="text-h-l font-display m-0 wrap-break-word hyphens-manual decoration-1 underline-offset-4 group-hover:underline">
         {title}
       </h3>
 
-      {
-        /*
-         * Role and stack on separate lines. Run together in one uppercase line
-         * they wrapped to two and read as one block of tools; apart, the role
-         * reads as who I was on it and the stack as a quiet footnote.
-         *
-         * The label step, 13px, for the stack and for the figures' captions
-         * below. At 11px, the size kept for indices and timestamps, a hirer
-         * read them as fine print, and the case study already set the same
-         * captions at 13.
-         */
-      }
+      {/*
+       * Role and stack on separate lines. Run together in one uppercase line
+       * they wrapped to two and read as one block of tools; apart, the role
+       * reads as who I was on it and the stack as a quiet footnote.
+       *
+       * The label step, 13px, for the stack and for the figures' captions
+       * below. At 11px, the size kept for indices and timestamps, a hirer
+       * read them as fine print, and the case study already set the same
+       * captions at 13.
+       */}
       <div class="flex flex-col gap-1">
         <p class="text-ui text-ink m-0">{role}</p>
         <p class="text-label text-section-muted m-0 uppercase">{tools}</p>
@@ -173,44 +163,36 @@ const lead = figures.slice(0, 2)
 
       <p class="text-body m-0 text-pretty">{summary}</p>
 
-      {
-        /*
-         * The proof, under the claim it backs up. These were only ever at the
-         * bottom of the case study, so nobody skimming the list saw a single
-         * number.
-         *
-         * Two equal columns on a phone, so the pair always sits side by side
-         * and a long caption wraps instead of pushing its neighbour onto a
-         * line of its own. Wider than that, they run in a row.
-         */
-      }
-      {
-        lead.length > 0 && (
-          <dl class="m-0 mt-2 grid grid-cols-2 gap-x-5 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-7">
-            {lead.map((figure) => (
-              <div class="flex flex-col gap-1">
-                <dt class="text-h-l font-display text-ink order-1">
-                  {figure.value}
-                </dt>
-                <dd class="text-label text-section-muted order-2 m-0 uppercase">
-                  {figure.caption}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        )
-      }
+      {/*
+       * The proof, under the claim it backs up. These were only ever at the
+       * bottom of the case study, so nobody skimming the list saw a single
+       * number.
+       *
+       * Two equal columns on a phone, so the pair always sits side by side
+       * and a long caption wraps instead of pushing its neighbour onto a
+       * line of its own. Wider than that, they run in a row.
+       */}
+      {lead.length > 0 && (
+        <dl class="m-0 mt-2 grid grid-cols-2 gap-x-5 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-7">
+          {lead.map((figure) => (
+            <div class="flex flex-col gap-1">
+              <dt class="text-h-l font-display text-ink order-1">
+                {figure.value}
+              </dt>
+              <dd class="text-label text-section-muted order-2 m-0 uppercase">
+                {figure.caption}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
-      {
-        /*
-         * The whole row is already the link. This says so, for anyone who
-         * would not think to click a picture, and the arrow leans towards the
-         * case study when the row is reached for.
-         */
-      }
-      <span
-        class="text-label font-label text-ink mt-2 inline-flex items-center gap-2 uppercase"
-      >
+      {/*
+       * The whole row is already the link. This says so, for anyone who
+       * would not think to click a picture, and the arrow leans towards the
+       * case study when the row is reached for.
+       */}
+      <span class="text-label font-label text-ink mt-2 inline-flex items-center gap-2 uppercase">
         {cta}
         <Icon
           name="arrowRight"

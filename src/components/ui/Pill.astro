@@ -88,18 +88,16 @@ const circles = {
   aria-label={externalLabel ? `${label} ${externalLabel}` : label}
   {...rest}
 >
-  {
-    /*
-     * Asymmetric padding on purpose: more room on the left than the right,
-     * which optically centres the text against the weight of the circle. The
-     * height matches the line box so the swap below lands exactly.
-     *
-     * The text is hidden from assistive tech — the label above already names
-     * the control — and unless `keepLabel` is set it is the first thing to go
-     * when there is no room, which costs nothing because the name lives on
-     * the element itself.
-     */
-  }
+  {/*
+   * Asymmetric padding on purpose: more room on the left than the right,
+   * which optically centres the text against the weight of the circle. The
+   * height matches the line box so the swap below lands exactly.
+   *
+   * The text is hidden from assistive tech — the label above already names
+   * the control — and unless `keepLabel` is set it is the first thing to go
+   * when there is no room, which costs nothing because the name lives on
+   * the element itself.
+   */}
   <span
     class={cn(
       "block h-[1.2em] overflow-hidden ps-[calc(var(--spacing-7)-6px)] pe-6",
@@ -107,13 +105,11 @@ const circles = {
     )}
     aria-hidden="true"
   >
-    {
-      /*
-       * The label slides up and a copy of itself arrives from below. The copy
-       * is generated from an attribute rather than duplicated in the markup,
-       * so there is only ever one piece of text to translate.
-       */
-    }
+    {/*
+     * The label slides up and a copy of itself arrives from below. The copy
+     * is generated from an attribute rather than duplicated in the markup,
+     * so there is only ever one piece of text to translate.
+     */}
     <span
       class={cn(
         "relative block leading-[1.2] transition-transform duration-fast ease-state",

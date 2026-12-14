@@ -103,15 +103,13 @@ const leadingMeta = (row: DataCell[]) =>
   })
 ---
 
-{
-  /*
-   * `max-md:block` on every part turns the table into blocks: the header is
-   * dropped, each row becomes a bordered group, and each cell prints its
-   * column name above itself, or in a compact table takes its place in a
-   * wrapping row instead. The elements keep their table roles for assistive
-   * tech, which is why this is a real table and not a grid of divs.
-   */
-}
+{/*
+ * `max-md:block` on every part turns the table into blocks: the header is
+ * dropped, each row becomes a bordered group, and each cell prints its
+ * column name above itself, or in a compact table takes its place in a
+ * wrapping row instead. The elements keep their table roles for assistive
+ * tech, which is why this is a real table and not a grid of divs.
+ */}
 <table
   class={cn(
     "border-section-rule w-full border-collapse text-left max-md:block",
@@ -122,108 +120,104 @@ const leadingMeta = (row: DataCell[]) =>
 
   <thead class="max-md:hidden">
     <tr class="border-section-rule-strong border-b">
-      {
-        columns.map((column) => (
-          <th
-            scope="col"
-            class={cn(
-              // `font-body`, not `font-normal`: Tailwind's own weight scale is off here,
-              // and a `th` is bold until something says otherwise.
-              "text-micro text-section-muted font-body py-3 uppercase",
-              // The same gutter the page uses, on the end of every column but
-              // the last, so the columns stay clear of each other and the
-              // table still starts and finishes on the page's own edges.
-              "pe-gutter last:pe-0",
-              column.align === "end" && "text-right"
-            )}
-          >
-            {column.label}
-          </th>
-        ))
-      }
+      {columns.map((column) => (
+        <th
+          scope="col"
+          class={cn(
+            // `font-body`, not `font-normal`: Tailwind's own weight scale is off here,
+            // and a `th` is bold until something says otherwise.
+            "text-micro text-section-muted font-body py-3 uppercase",
+            // The same gutter the page uses, on the end of every column but
+            // the last, so the columns stay clear of each other and the
+            // table still starts and finishes on the page's own edges.
+            "pe-gutter last:pe-0",
+            column.align === "end" && "text-right"
+          )}
+        >
+          {column.label}
+        </th>
+      ))}
     </tr>
   </thead>
 
   <tbody class="max-md:block">
-    {
-      rows.map((row) => {
-        const lead = leadingMeta(row)
+    {rows.map((row) => {
+      const lead = leadingMeta(row)
 
-        return (
-          <tr
-            class={cn(
-              "border-section-rule border-b max-md:py-2",
-              compact
-                ? "max-md:flex max-md:flex-wrap max-md:items-baseline"
-                : "max-md:block"
-            )}
-          >
-            {row.map((cell, index) => {
-              const column = columns[index]
-              const link = href(cell)
-              const label = text(cell)
-              const place = slot(index)
+      return (
+        <tr
+          class={cn(
+            "border-section-rule border-b max-md:py-2",
+            compact
+              ? "max-md:flex max-md:flex-wrap max-md:items-baseline"
+              : "max-md:block"
+          )}
+        >
+          {row.map((cell, index) => {
+            const column = columns[index]
+            const link = href(cell)
+            const label = text(cell)
+            const place = slot(index)
 
-              return (
-                <td
-                  data-label={compact ? undefined : column?.label}
-                  style={compact ? `order: ${order(index)}` : undefined}
-                  class={cn(
-                    // Middle rather than top. A row is as tall as its longest
-                    // cell, and with everything pinned to the top a one-line
-                    // cell beside a three-line one reads as two different rows.
-                    "text-ui py-5 align-middle",
-                    "pe-gutter last:pe-0",
-                    column?.align === "end" && "text-right",
-                    column?.title && "text-h-m",
-                    // Stacked, every cell is a full-width line and the padding
-                    // moves to the row. The column gutter goes with the
-                    // columns.
-                    "max-md:block max-md:pe-0 max-md:text-left",
-                    compact
-                      ? [
-                          "max-md:py-0",
-                          place !== "title" && "max-md:pt-1",
-                          place !== "meta" && "max-md:basis-full",
-                          place === "meta" &&
-                            "max-md:text-label max-md:text-section-muted",
-                          place === "line" && "max-md:text-section-muted",
-                          label === "" && "max-md:hidden",
-                        ]
-                      : [
-                          "max-md:py-1",
-                          column?.label &&
-                            "max-md:before:text-micro max-md:before:text-section-muted max-md:before:block max-md:before:uppercase max-md:before:content-[attr(data-label)]",
-                        ]
-                  )}
-                >
-                  {/* The dot between two values on the meta line. Markup
+            return (
+              <td
+                data-label={compact ? undefined : column?.label}
+                style={compact ? `order: ${order(index)}` : undefined}
+                class={cn(
+                  // Middle rather than top. A row is as tall as its longest
+                  // cell, and with everything pinned to the top a one-line
+                  // cell beside a three-line one reads as two different rows.
+                  "text-ui py-5 align-middle",
+                  "pe-gutter last:pe-0",
+                  column?.align === "end" && "text-right",
+                  column?.title && "text-h-m",
+                  // Stacked, every cell is a full-width line and the padding
+                  // moves to the row. The column gutter goes with the
+                  // columns.
+                  "max-md:block max-md:pe-0 max-md:text-left",
+                  compact
+                    ? [
+                        "max-md:py-0",
+                        place !== "title" && "max-md:pt-1",
+                        place !== "meta" && "max-md:basis-full",
+                        place === "meta" &&
+                          "max-md:text-label max-md:text-section-muted",
+                        place === "line" && "max-md:text-section-muted",
+                        label === "" && "max-md:hidden",
+                      ]
+                    : [
+                        "max-md:py-1",
+                        column?.label &&
+                          "max-md:before:text-micro max-md:before:text-section-muted max-md:before:block max-md:before:uppercase max-md:before:content-[attr(data-label)]",
+                      ]
+                )}
+              >
+                {/* The dot between two values on the meta line. Markup
                        rather than generated content, so it can be hidden from
                        screen readers, which would otherwise read it out. */}
-                  {compact && place === "meta" && index !== lead && (
-                    <span aria-hidden="true" class="mx-2 md:hidden">
-                      ·
-                    </span>
-                  )}
-                  {/* The link fills its cell rather than hugging its text, so
+                {compact && place === "meta" && index !== lead && (
+                  <span aria-hidden="true" class="mx-2 md:hidden">
+                    ·
+                  </span>
+                )}
+                {/* The link fills its cell rather than hugging its text, so
                        the whole row-height area is the target — which is what
                        this table's own note about row links asks for. */}
-                  {link ? (
-                    <a
-                      href={link}
-                      class="hover:decoration-section-rule-strong duration-fast ease-state min-h-tap -my-5 flex items-center py-5 underline decoration-transparent underline-offset-4 transition-[text-decoration-color] motion-reduce:transition-none max-md:my-0 max-md:py-0"
-                    >
-                      {label}
-                    </a>
-                  ) : (
-                    label
-                  )}
-                </td>
-              )
-            })}
-          </tr>
-        )
-      })
-    }
+                {link ? (
+                  <a
+                    href={link}
+                    class="hover:decoration-section-rule-strong duration-fast ease-state min-h-tap -my-5 flex items-center py-5 underline decoration-transparent underline-offset-4 transition-[text-decoration-color] motion-reduce:transition-none max-md:my-0 max-md:py-0"
+                  >
+                    {label}
+                  </a>
+                ) : (
+                  label
+                )}
+              </td>
+            )
+          })}
+        </tr>
+      )
+    })}
   </tbody>
 </table>

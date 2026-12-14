@@ -35,121 +35,99 @@ const social = [
 ]
 ---
 
-{
-  /*
-   * The one full black field on the site, and the last thing on every page.
-   * Ink on paper the whole way down, then this — the page stops rather than
-   * trailing off.
+{/*
+ * The one full black field on the site, and the last thing on every page.
+ * Ink on paper the whole way down, then this — the page stops rather than
+ * trailing off.
+ *
+ * White measures 19.8:1 on this field and the muted grey 8.3:1, so both
+ * clear AAA comfortably. Nothing here uses the page's usual muted grey,
+ * which is a light-ground colour and would fail badly. Focus rings are paper
+ * rather than ink, since an ink ring would be invisible.
+ */}
+{/*
+ * The footer paints the near-black field itself rather than going through a
+ * section, because it runs edge to edge and a section caps its content. It
+ * therefore has to name the field colour itself as well, so a control inside
+ * it knows what to reverse into when it fills.
+ *
+ * The side margins are on the rows rather than on the footer, because the
+ * rows do not share one. The links and the copyright line keep the page
+ * margin, the same edge as the nav and every section above them. The
+ * lettering alone runs nearer the edge.
+ */}
+<footer class="bg-surface-invert text-ink-invert pb-page-margin pt-8 [--color-section-field:var(--color-surface-invert)] md:pt-9">
+  {/*
+   * The menu takes whatever is left over, which pushes the two small lists
+   * to the far edge. Weighted left and light right, rather than a row of
+   * three even columns — the most ordinary footer shape there is.
    *
-   * White measures 19.8:1 on this field and the muted grey 8.3:1, so both
-   * clear AAA comfortably. Nothing here uses the page's usual muted grey,
-   * which is a light-ground colour and would fail badly. Focus rings are paper
-   * rather than ink, since an ink ring would be invisible.
-   */
-}
-{
-  /*
-   * The footer paints the near-black field itself rather than going through a
-   * section, because it runs edge to edge and a section caps its content. It
-   * therefore has to name the field colour itself as well, so a control inside
-   * it knows what to reverse into when it fills.
+   * On a phone all three stack. Side by side, the two small lists split
+   * the width, and the CV pill's label wrapped inside a window one line tall
+   * and showed only "Download". It was the one CV control on the site that
+   * did not say CV.
    *
-   * The side margins are on the rows rather than on the footer, because the
-   * rows do not share one. The links and the copyright line keep the page
-   * margin, the same edge as the nav and every section above them. The
-   * lettering alone runs nearer the edge.
-   */
-}
-<footer
-  class="bg-surface-invert text-ink-invert pb-page-margin pt-8 [--color-section-field:var(--color-surface-invert)] md:pt-9"
->
-  {
-    /*
-     * The menu takes whatever is left over, which pushes the two small lists
-     * to the far edge. Weighted left and light right, rather than a row of
-     * three even columns — the most ordinary footer shape there is.
-     *
-     * On a phone all three stack. Side by side, the two small lists split
-     * the width, and the CV pill's label wrapped inside a window one line tall
-     * and showed only "Download". It was the one CV control on the site that
-     * did not say CV.
-     *
-     * Contact comes before Social at every width. It holds the address and
-     * the CV, the two things this footer is for, and putting it first in the
-     * markup keeps the order a keyboard moves through the same as the order
-     * on screen, which reordering with CSS would not.
-     */
-  }
-  <div
-    class="px-page-margin grid grid-cols-1 gap-y-7 md:grid-cols-[1fr_auto_auto] md:gap-7"
-  >
-    {
-      /*
-       * No visible heading. At this size the list says what it is, and a label
-       * over it would be a caption on something already obvious. The name
-       * moves onto the landmark instead, so it is still announced.
-       */
-    }
+   * Contact comes before Social at every width. It holds the address and
+   * the CV, the two things this footer is for, and putting it first in the
+   * markup keeps the order a keyboard moves through the same as the order
+   * on screen, which reordering with CSS would not.
+   */}
+  <div class="px-page-margin grid grid-cols-1 gap-y-7 md:grid-cols-[1fr_auto_auto] md:gap-7">
+    {/*
+     * No visible heading. At this size the list says what it is, and a label
+     * over it would be a caption on something already obvious. The name
+     * moves onto the landmark instead, so it is still announced.
+     */}
     <nav
       class="col-span-full self-center [--row-gap:calc(28px-1.4*var(--text-ui))] md:col-span-1"
       aria-label={t("footer.menu")}
     >
-      {
-        /*
-         * A row rather than a column once there is width for one. At this size
-         * five words read as a line of navigation, and stacking them turns a
-         * footer into a page of its own. It wraps, which is the safety rather
-         * than the intent: on a narrow tablet the row runs out of room beside
-         * the two lists and takes a second line instead of overflowing. The
-         * row gap is what those two lines then sit on.
-         *
-         * Set large — about twice the small lists. The footer is the one full
-         * black field on the site and it carries the lettering; small links in
-         * the middle of that read as an afterthought.
-         *
-         * The underline is the signal and its offset is what moves. Colour
-         * alone would be a change only some readers can see.
-         */
-      }
-      <ul
-        class="m-0 flex list-none flex-col gap-4 p-0 md:flex-row md:flex-wrap md:gap-x-6 md:gap-y-4"
-      >
-        {
-          menu.map((item) => (
-            <li>
-              <a
-                class="text-h-l font-display text-ink-invert duration-fast ease-state focus-visible:outline-paper min-h-tap inline-flex items-center no-underline underline-offset-2 transition-[text-underline-offset] hover:underline hover:underline-offset-4 motion-reduce:transition-none"
-                href={item.href}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
+      {/*
+       * A row rather than a column once there is width for one. At this size
+       * five words read as a line of navigation, and stacking them turns a
+       * footer into a page of its own. It wraps, which is the safety rather
+       * than the intent: on a narrow tablet the row runs out of room beside
+       * the two lists and takes a second line instead of overflowing. The
+       * row gap is what those two lines then sit on.
+       *
+       * Set large — about twice the small lists. The footer is the one full
+       * black field on the site and it carries the lettering; small links in
+       * the middle of that read as an afterthought.
+       *
+       * The underline is the signal and its offset is what moves. Colour
+       * alone would be a change only some readers can see.
+       */}
+      <ul class="m-0 flex list-none flex-col gap-4 p-0 md:flex-row md:flex-wrap md:gap-x-6 md:gap-y-4">
+        {menu.map((item) => (
+          <li>
+            <a
+              class="text-h-l font-display text-ink-invert duration-fast ease-state focus-visible:outline-paper min-h-tap inline-flex items-center no-underline underline-offset-2 transition-[text-underline-offset] hover:underline hover:underline-offset-4 motion-reduce:transition-none"
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
 
-    {
-      /*
-       * `--row-gap` is the measured pitch between rows, held by the line box
-       * rather than by margins. The label above them takes that same gap plus
-       * the difference in half-leading between the two sizes.
-       *
-       * Matching the gap alone is not enough. The rows are 14px on 1.4 and the
-       * label is 11px on 1.2, so their line boxes pad by different amounts
-       * above and below the text — measured, that left the label sitting
-       * 12.4px above its first row while the rows sat 14.4px apart. Adding the
-       * difference back makes the two gaps read the same, which is the point.
-       *
-       * The social list below repeats both, so a change has to be made twice.
-       * That is on purpose: the numbers are readable where they are used, and
-       * a two-line group is not worth a component.
-       */
-    }
+    {/*
+     * `--row-gap` is the measured pitch between rows, held by the line box
+     * rather than by margins. The label above them takes that same gap plus
+     * the difference in half-leading between the two sizes.
+     *
+     * Matching the gap alone is not enough. The rows are 14px on 1.4 and the
+     * label is 11px on 1.2, so their line boxes pad by different amounts
+     * above and below the text — measured, that left the label sitting
+     * 12.4px above its first row while the rows sat 14.4px apart. Adding the
+     * difference back makes the two gaps read the same, which is the point.
+     *
+     * The social list below repeats both, so a change has to be made twice.
+     * That is on purpose: the numbers are readable where they are used, and
+     * a two-line group is not worth a component.
+     */}
     <section class="[--row-gap:calc(28px-1.4*var(--text-ui))]">
-      <h2
-        class="text-ink-invert-muted text-micro font-label m-0 mb-[calc(var(--row-gap)+(0.4*var(--text-ui)/2)-(0.2*var(--text-micro)/2))] uppercase"
-      >
+      <h2 class="text-ink-invert-muted text-micro font-label m-0 mb-[calc(var(--row-gap)+(0.4*var(--text-ui)/2)-(0.2*var(--text-micro)/2))] uppercase">
         {t("footer.contact")}
       </h2>
       <ul class="m-0 flex list-none flex-col gap-(--row-gap) p-0">
@@ -162,19 +140,17 @@ const social = [
           </a>
         </li>
         <li>
-          {
-            /*
-             * The one thing in this footer worth pressing, so the one thing
-             * here that looks like a control: the light pill, the same shape
-             * the CV takes at the top of the home page. It used to be a
-             * square outlined box, the only one of its kind on the site, and
-             * so it read as a different kind of thing rather than the same
-             * file offered again.
-             *
-             * The focus ring is paper here: the site's ink ring is invisible
-             * on the black field.
-             */
-          }
+          {/*
+           * The one thing in this footer worth pressing, so the one thing
+           * here that looks like a control: the light pill, the same shape
+           * the CV takes at the top of the home page. It used to be a
+           * square outlined box, the only one of its kind on the site, and
+           * so it read as a different kind of thing rather than the same
+           * file offered again.
+           *
+           * The focus ring is paper here: the site's ink ring is invisible
+           * on the black field.
+           */}
           <Pill
             href={siteConfig.cv.href}
             download={siteConfig.cv.filename}
@@ -185,67 +161,51 @@ const social = [
             {/* Points down, because this is a download. */}
             <Icon slot="circle" name="arrowRight" class="size-4 rotate-90" />
           </Pill>
-          {
-            /* It still says what it is and how big: nobody should have to
-               click a download to find out what it will cost them. */
-          }
-          <span
-            class="text-ink-invert-muted text-micro mt-2 block ps-7 uppercase"
-          >
-            {
-              t("cv.detail", {
-                format: siteConfig.cv.format,
-                size: siteConfig.cv.size,
-              })
-            }
+          {/* It still says what it is and how big: nobody should have to
+               click a download to find out what it will cost them. */}
+          <span class="text-ink-invert-muted text-micro mt-2 block ps-7 uppercase">
+            {t("cv.detail", {
+              format: siteConfig.cv.format,
+              size: siteConfig.cv.size,
+            })}
           </span>
         </li>
       </ul>
     </section>
 
     <section class="[--row-gap:calc(28px-1.4*var(--text-ui))]">
-      <h2
-        class="text-ink-invert-muted text-micro font-label m-0 mb-[calc(var(--row-gap)+(0.4*var(--text-ui)/2)-(0.2*var(--text-micro)/2))] uppercase"
-      >
+      <h2 class="text-ink-invert-muted text-micro font-label m-0 mb-[calc(var(--row-gap)+(0.4*var(--text-ui)/2)-(0.2*var(--text-micro)/2))] uppercase">
         {t("footer.social")}
       </h2>
-      <ul
-        class="m-0 flex list-none flex-col gap-(--row-gap) p-0 max-md:flex-row max-md:gap-x-6"
-      >
-        {
-          social.map((item) => (
-            <li>
-              <a
-                class="text-ink-invert text-ui duration-fast ease-state focus-visible:outline-paper min-h-tap inline-flex items-center no-underline underline-offset-2 transition-[text-underline-offset] hover:underline hover:underline-offset-4 motion-reduce:transition-none"
-                href={item.href}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {item.label}
-                <span class="sr-only"> {t("a11y.externalLink")}</span>
-              </a>
-            </li>
-          ))
-        }
+      <ul class="m-0 flex list-none flex-col gap-(--row-gap) p-0 max-md:flex-row max-md:gap-x-6">
+        {social.map((item) => (
+          <li>
+            <a
+              class="text-ink-invert text-ui duration-fast ease-state focus-visible:outline-paper min-h-tap inline-flex items-center no-underline underline-offset-2 transition-[text-underline-offset] hover:underline hover:underline-offset-4 motion-reduce:transition-none"
+              href={item.href}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {item.label}
+              <span class="sr-only"> {t("a11y.externalLink")}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
   </div>
 
-  {
-    /*
-     * The site opens by writing the name and closes with the same name set
-     * large and still. One drawing per visit is a signature; twice is a tic,
-     * so this never animates.
-     */
-  }
-  {
-    /*
-     * Nearer the edge than anything else in the footer: the poster margin,
-     * not the page margin. Inside the page margin it would be a big word in
-     * a box; this close to the edge it is the poster that ends the page, the
-     * same move the hero makes when it crops the word.
-     */
-  }
+  {/*
+   * The site opens by writing the name and closes with the same name set
+   * large and still. One drawing per visit is a signature; twice is a tic,
+   * so this never animates.
+   */}
+  {/*
+   * Nearer the edge than anything else in the footer: the poster margin,
+   * not the page margin. Inside the page margin it would be a big word in
+   * a box; this close to the edge it is the poster that ends the page, the
+   * same move the hero makes when it crops the word.
+   */}
   <Wordmark variant="footer" class="px-poster-margin mt-8" />
 
   {/* Under the lettering, so the last thing on the page is the name. */}
