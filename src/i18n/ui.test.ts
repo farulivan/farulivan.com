@@ -71,4 +71,26 @@ describe("translation dictionaries", () => {
       }
     }
   })
+
+  it("uses no hyphen Lexend has no glyph for", () => {
+    /*
+     * Lexend has the plain hyphen but not U+2010 or U+2011. The link-preview
+     * cards are drawn in Lexend alone, so either one comes out there as an
+     * empty box. To keep a hyphenated word on one line, put a word joiner
+     * (U+2060) after a plain hyphen.
+     */
+    const missing = [0x2010, 0x2011]
+
+    for (const locale of LOCALES) {
+      for (const key of keys) {
+        for (const codePoint of missing) {
+          const name = `U+${codePoint.toString(16).toUpperCase()}`
+          expect(
+            ui[locale][key],
+            `${locale}.${key} uses ${name}`
+          ).not.toContain(String.fromCodePoint(codePoint))
+        }
+      }
+    }
+  })
 })
