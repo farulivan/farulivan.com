@@ -151,235 +151,211 @@ const stripColumns = [
       {t("project.backToIndex")}
     </a>
 
-    <h1
-      class="text-display-l font-display text-ink descender-room mt-5 wrap-break-word hyphens-manual"
-    >
+    <h1 class="text-display-l font-display text-ink descender-room mt-5 wrap-break-word hyphens-manual">
       {data.title}
     </h1>
     <p class="text-read text-section-muted max-w-measure mt-5 text-pretty">
       {data.summary}
     </p>
 
-    {
-      /*
-       * Where to see the work, straight under the sentence that says what it
-       * is: the same place, the same pills and the same step the home page
-       * puts the CV and the email under the name. One dark pill and the rest
-       * light, so there is one obvious first thing to do. Stacked and full
-       * width on a phone, where a row of two would not fit.
-       */
-    }
-    {
-      links.length > 0 && (
-        <div class="mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap">
-          {links.map((link, index) => (
-            <Pill
-              tone={index === 0 ? "dark" : "light"}
-              href={link.href}
-              label={link.label}
-              externalLabel={t("a11y.externalLink")}
-              keepLabel
-              class="max-md:w-full max-md:justify-between"
-            >
-              {/* Up and out, because it leaves the site. */}
-              <Icon slot="circle" name="arrowRight" class="size-4 -rotate-45" />
-            </Pill>
-          ))}
-        </div>
-      )
-    }
+    {/*
+     * Where to see the work, straight under the sentence that says what it
+     * is: the same place, the same pills and the same step the home page
+     * puts the CV and the email under the name. One dark pill and the rest
+     * light, so there is one obvious first thing to do. Stacked and full
+     * width on a phone, where a row of two would not fit.
+     */}
+    {links.length > 0 && (
+      <div class="mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap">
+        {links.map((link, index) => (
+          <Pill
+            tone={index === 0 ? "dark" : "light"}
+            href={link.href}
+            label={link.label}
+            externalLabel={t("a11y.externalLink")}
+            keepLabel
+            class="max-md:w-full max-md:justify-between"
+          >
+            {/* Up and out, because it leaves the site. */}
+            <Icon slot="circle" name="arrowRight" class="size-4 -rotate-45" />
+          </Pill>
+        ))}
+      </div>
+    )}
 
-    {
-      project.isFallback && (
-        <p class="border-section-rule text-ui text-section-muted mt-7 border-l-[3px] py-2 ps-5">
-          {t("project.untranslated")}
-        </p>
-      )
-    }
+    {project.isFallback && (
+      <p class="border-section-rule text-ui text-section-muted mt-7 border-l-[3px] py-2 ps-5">
+        {t("project.untranslated")}
+      </p>
+    )}
 
     <DataTable {columns} {rows} caption={data.title} class="mt-9" />
 
-    {
-      /*
-       * The results, under the facts and before the story. Every figure at
-       * the size the original spec asked for, one row of them on a wide
-       * screen and a list on a phone: each value in a column of its own with
-       * its caption beside it, and a hairline between one result and the
-       * next. Two to a row left the third of three alone on a line of its
-       * own, where the strongest claim on the page read as an afterthought.
-       *
-       * No rule above the first result or under the last: the table's bottom
-       * rule already separates the two, and a second one a step below it
-       * read as two lines that had drifted apart.
-       *
-       * The value's column is a minimum rather than a width, so a long value
-       * such as "5 months" pushes its caption over instead of running into it.
-       */
-    }
-    {
-      figures.length > 0 && (
-        <dl
-          class:list={[
-            "gap-x-gutter m-0 mt-8 grid grid-cols-1 md:gap-y-7",
-            stripColumns,
-          ]}
-        >
-          {figures.map((figure) => (
-            <div class="border-section-rule flex flex-col gap-2 max-md:flex-row max-md:items-baseline max-md:gap-4 max-md:py-3 max-md:not-first:border-t">
-              <dt class="text-display-s font-display text-ink leading-none max-md:min-w-10 max-md:flex-none">
-                {figure.value}
-              </dt>
-              <dd class="text-label text-section-muted m-0 min-w-0 uppercase">
-                {figure.caption}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )
-    }
+    {/*
+     * The results, under the facts and before the story. Every figure at
+     * the size the original spec asked for, one row of them on a wide
+     * screen and a list on a phone: each value in a column of its own with
+     * its caption beside it, and a hairline between one result and the
+     * next. Two to a row left the third of three alone on a line of its
+     * own, where the strongest claim on the page read as an afterthought.
+     *
+     * No rule above the first result or under the last: the table's bottom
+     * rule already separates the two, and a second one a step below it
+     * read as two lines that had drifted apart.
+     *
+     * The value's column is a minimum rather than a width, so a long value
+     * such as "5 months" pushes its caption over instead of running into it.
+     */}
+    {figures.length > 0 && (
+      <dl
+        class:list={[
+          "gap-x-gutter m-0 mt-8 grid grid-cols-1 md:gap-y-7",
+          stripColumns,
+        ]}
+      >
+        {figures.map((figure) => (
+          <div class="border-section-rule flex flex-col gap-2 max-md:flex-row max-md:items-baseline max-md:gap-4 max-md:py-3 max-md:not-first:border-t">
+            <dt class="text-display-s font-display text-ink leading-none max-md:min-w-10 max-md:flex-none">
+              {figure.value}
+            </dt>
+            <dd class="text-label text-section-muted m-0 min-w-0 uppercase">
+              {figure.caption}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )}
   </Section>
 
-  {
-    /*
-     * The pictures are plates on a stage: a grey band that runs edge to edge,
-     * with each capture mounted on it at a size its pixels can carry and
-     * edged with a hairline so a white website keeps its edge.
-     *
-     * They used to run the full width of the window, and a capture of a
-     * website does not have the pixels for that. Most are taken at 1×, so on
-     * a 1440 laptop with a 2× screen every pixel was stretched to nearly
-     * three and the type in the picture went soft. Each is now capped at two
-     * thirds of its own width, and never past 1,120 however sharp the capture
-     * — see `screenshotMaxWidth` — and the band, which needs no pixels at all,
-     * is what still reaches both edges.
-     *
-     * The largest size generated is 2,240, twice that ceiling, so a 2× screen
-     * showing the widest plate gets a pixel for every one it draws.
-     *
-     * Two or more share the row. A pair of brands reads as a pair side by
-     * side, and at half the width each is well inside its cap. A pair fills
-     * the row rather than stopping at a cap, so from tablet up the band keeps
-     * the same margin at its sides as above and below, and the pair still
-     * sits on the stage instead of running into the window's edges.
-     *
-     * The picture keeps its own proportions here rather than being cropped to
-     * 16:10. This is the one place it is shown whole, except on a phone,
-     * where the whole is a thumbnail and the project's phone crop, framed
-     * on the headline, stands in for it.
-     *
-     * The first one shares a transition name with the project's row, so on
-     * the way in from a list the row's picture grows into this plate.
-     */
-  }
-  {
-    data.screenshots.length > 0 && (
-      <div class="bg-section-stage px-page-margin py-8 md:px-8 lg:px-9 lg:py-9">
-        <div
-          class:list={[
-            "max-w-read gap-gutter mx-auto grid justify-items-center",
-            data.screenshots.length > 1 && "md:grid-cols-2",
-          ]}
-        >
-          {data.screenshots.map((shot, index) => {
-            const cap = screenshotMaxWidth(shot.src.width)
-            return (
-              <figure class="m-0 w-full" style={`max-width: ${cap}px`}>
-                <Capture
-                  src={shot.src}
-                  phone={shot.phone}
-                  alt={shot.alt}
-                  widths={[640, 1024, 1600, 2240]}
-                  sizes={
-                    data.screenshots.length > 1
-                      ? `(min-width: 768px) min(50vw, ${cap}px), 100vw`
-                      : `(min-width: ${cap}px) ${cap}px, 100vw`
-                  }
-                  class="border-section-rule block h-auto w-full border"
-                  style={
-                    index === 0
-                      ? `view-transition-name: project-shot-${slug}`
-                      : undefined
-                  }
-                />
-                {shot.caption && (
-                  <figcaption class="text-label text-section-muted mt-3 uppercase">
-                    {shot.caption}
-                  </figcaption>
-                )}
-              </figure>
-            )
-          })}
-        </div>
+  {/*
+   * The pictures are plates on a stage: a grey band that runs edge to edge,
+   * with each capture mounted on it at a size its pixels can carry and
+   * edged with a hairline so a white website keeps its edge.
+   *
+   * They used to run the full width of the window, and a capture of a
+   * website does not have the pixels for that. Most are taken at 1×, so on
+   * a 1440 laptop with a 2× screen every pixel was stretched to nearly
+   * three and the type in the picture went soft. Each is now capped at two
+   * thirds of its own width, and never past 1,120 however sharp the capture
+   * — see `screenshotMaxWidth` — and the band, which needs no pixels at all,
+   * is what still reaches both edges.
+   *
+   * The largest size generated is 2,240, twice that ceiling, so a 2× screen
+   * showing the widest plate gets a pixel for every one it draws.
+   *
+   * Two or more share the row. A pair of brands reads as a pair side by
+   * side, and at half the width each is well inside its cap. A pair fills
+   * the row rather than stopping at a cap, so from tablet up the band keeps
+   * the same margin at its sides as above and below, and the pair still
+   * sits on the stage instead of running into the window's edges.
+   *
+   * The picture keeps its own proportions here rather than being cropped to
+   * 16:10. This is the one place it is shown whole, except on a phone,
+   * where the whole is a thumbnail and the project's phone crop, framed
+   * on the headline, stands in for it.
+   *
+   * The first one shares a transition name with the project's row, so on
+   * the way in from a list the row's picture grows into this plate.
+   */}
+  {data.screenshots.length > 0 && (
+    <div class="bg-section-stage px-page-margin py-8 md:px-8 lg:px-9 lg:py-9">
+      <div
+        class:list={[
+          "max-w-read gap-gutter mx-auto grid justify-items-center",
+          data.screenshots.length > 1 && "md:grid-cols-2",
+        ]}
+      >
+        {data.screenshots.map((shot, index) => {
+          const cap = screenshotMaxWidth(shot.src.width)
+          return (
+            <figure class="m-0 w-full" style={`max-width: ${cap}px`}>
+              <Capture
+                src={shot.src}
+                phone={shot.phone}
+                alt={shot.alt}
+                widths={[640, 1024, 1600, 2240]}
+                sizes={
+                  data.screenshots.length > 1
+                    ? `(min-width: 768px) min(50vw, ${cap}px), 100vw`
+                    : `(min-width: ${cap}px) ${cap}px, 100vw`
+                }
+                class="border-section-rule block h-auto w-full border"
+                style={
+                  index === 0
+                    ? `view-transition-name: project-shot-${slug}`
+                    : undefined
+                }
+              />
+              {shot.caption && (
+                <figcaption class="text-label text-section-muted mt-3 uppercase">
+                  {shot.caption}
+                </figcaption>
+              )}
+            </figure>
+          )
+        })}
       </div>
-    )
-  }
+    </div>
+  )}
 
   {/* The narrative: the problem, then what was built. */}
-  {
-    hasNarrative && (
-      <Section space="md">
-        <ReadingColumns>
-          <Contents
-            slot="aside"
-            headings={contents}
-            label={t("project.contents")}
-          />
-
-          <Prose>
-            <Content />
-            {!writesOwnOutcome && (
-              <>
-                <h2 id="outcome">{outcomeLabel}</h2>
-                <p>{data.outcome.summary}</p>
-              </>
-            )}
-          </Prose>
-        </ReadingColumns>
-      </Section>
-    )
-  }
-
-  {
-    /*
-     * Without a story there is no last section to put the outcome in, so it
-     * stands on its own: the case studies that are not translated yet still
-     * say what changed. It stays on paper, so the grey band below belongs to
-     * the next project alone.
-     */
-  }
-  {
-    !hasNarrative && (
-      <Section space="md">
-        <SectionHeader label={outcomeLabel} />
-
-        <p class="text-read text-ink max-w-measure mt-7 text-pretty">
-          {data.outcome.summary}
-        </p>
-      </Section>
-    )
-  }
-
-  {
-    next && (
-      <Section field="surface" space="md">
-        <SectionHeader
-          label={t("project.nextLabel")}
-          description={t("project.nextDescription")}
+  {hasNarrative && (
+    <Section space="md">
+      <ReadingColumns>
+        <Contents
+          slot="aside"
+          headings={contents}
+          label={t("project.contents")}
         />
-        <div class="mt-7">
-          <ProjectRow
-            href={localizePath(`/work/${projectSlug(next.entry)}`, lang)}
-            slug={projectSlug(next.entry)}
-            title={next.entry.data.title}
-            role={next.entry.data.role}
-            stack={next.entry.data.stack}
-            summary={next.entry.data.summary}
-            figures={next.entry.data.outcome.figures}
-            cta={t("project.readCaseStudy")}
-            screenshot={next.entry.data.screenshots[0]}
-          />
-        </div>
-      </Section>
-    )
-  }
+
+        <Prose>
+          <Content />
+          {!writesOwnOutcome && (
+            <>
+              <h2 id="outcome">{outcomeLabel}</h2>
+              <p>{data.outcome.summary}</p>
+            </>
+          )}
+        </Prose>
+      </ReadingColumns>
+    </Section>
+  )}
+
+  {/*
+   * Without a story there is no last section to put the outcome in, so it
+   * stands on its own: the case studies that are not translated yet still
+   * say what changed. It stays on paper, so the grey band below belongs to
+   * the next project alone.
+   */}
+  {!hasNarrative && (
+    <Section space="md">
+      <SectionHeader label={outcomeLabel} />
+
+      <p class="text-read text-ink max-w-measure mt-7 text-pretty">
+        {data.outcome.summary}
+      </p>
+    </Section>
+  )}
+
+  {next && (
+    <Section field="surface" space="md">
+      <SectionHeader
+        label={t("project.nextLabel")}
+        description={t("project.nextDescription")}
+      />
+      <div class="mt-7">
+        <ProjectRow
+          href={localizePath(`/work/${projectSlug(next.entry)}`, lang)}
+          slug={projectSlug(next.entry)}
+          title={next.entry.data.title}
+          role={next.entry.data.role}
+          stack={next.entry.data.stack}
+          summary={next.entry.data.summary}
+          figures={next.entry.data.outcome.figures}
+          cta={t("project.readCaseStudy")}
+          screenshot={next.entry.data.screenshots[0]}
+        />
+      </div>
+    </Section>
+  )}
 </BaseLayout>

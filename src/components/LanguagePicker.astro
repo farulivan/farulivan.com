@@ -35,26 +35,24 @@ const t = useTranslations(lang)
 const other = LOCALES.find((locale) => locale !== lang) ?? lang
 ---
 
-{
-  /*
-   * A filled pill rather than bare text. The bar has no background of its
-   * own and sits over whatever the page happens to be showing, so grey
-   * letters alone would be legible on some pages and not on others. The fill
-   * gives it the same contrast everywhere.
-   *
-   * And a hairline round the fill, the same outline the availability badge
-   * wears. Over the grey Selected work band the grey pill had no edge, and
-   * "EN · ID" floated on its own. The padding gives up the hairline's pixel
-   * on each side, so the pill is the size it was.
-   *
-   * As tall as the smallest a target is allowed to be, and as wide as the
-   * two codes need.
-   *
-   * The muted code turns ink when the pill is reached for. It is where the
-   * link goes, and on the darker hover fill the muted grey would drop below
-   * a readable contrast anyway.
-   */
-}
+{/*
+ * A filled pill rather than bare text. The bar has no background of its
+ * own and sits over whatever the page happens to be showing, so grey
+ * letters alone would be legible on some pages and not on others. The fill
+ * gives it the same contrast everywhere.
+ *
+ * And a hairline round the fill, the same outline the availability badge
+ * wears. Over the grey Selected work band the grey pill had no edge, and
+ * "EN · ID" floated on its own. The padding gives up the hairline's pixel
+ * on each side, so the pill is the size it was.
+ *
+ * As tall as the smallest a target is allowed to be, and as wide as the
+ * two codes need.
+ *
+ * The muted code turns ink when the pill is reached for. It is where the
+ * link goes, and on the darker hover fill the muted grey would drop below
+ * a readable contrast anyway.
+ */}
 <a
   href={switchLocalePath(path, other)}
   hreflang={LOCALE_TAGS[other]}
@@ -69,23 +67,21 @@ const other = LOCALES.find((locale) => locale !== lang) ?? lang
   )}
   {...rest}
 >
-  {
-    LOCALES.map((locale, index) => (
-      <>
-        {index > 0 && (
-          <span class="text-ink-muted" aria-hidden="true">
-            ·
-          </span>
-        )}
-        <span
-          class:list={[
-            locale !== lang &&
-              "text-ink-muted duration-fast ease-state group-hover:text-ink group-focus-visible:text-ink transition-colors motion-reduce:transition-none",
-          ]}
-        >
-          {locale}
+  {LOCALES.map((locale, index) => (
+    <>
+      {index > 0 && (
+        <span class="text-ink-muted" aria-hidden="true">
+          ·
         </span>
-      </>
-    ))
-  }
+      )}
+      <span
+        class:list={[
+          locale !== lang &&
+            "text-ink-muted duration-fast ease-state group-hover:text-ink group-focus-visible:text-ink transition-colors motion-reduce:transition-none",
+        ]}
+      >
+        {locale}
+      </span>
+    </>
+  ))}
 </a>

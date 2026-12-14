@@ -79,76 +79,66 @@ const stackGroups = capabilities.map(({ entry }) => ({
 >
   <Intro />
 
-  {
-    /*
-     * The hero. In five seconds it has to give the name, the role, that I am
-     * looking, and where the CV is.
-     *
-     * Everything in it is in normal flow, one block under another on the 20%
-     * axis, and the hero grows to hold them. It used to place each piece at a
-     * share of its own height, which held for a name and one line and could
-     * not hold for four blocks: on a phone they would have landed on each
-     * other rather than pushed the hero taller.
-     *
-     * The axis holds from 768 up. On a phone a fifth of the width is 78px of
-     * empty column that nothing after the statement uses, since every section
-     * from "What I do" on starts at the page margin, and it squeezed the
-     * badge, the line and the pills into what was left. Below 768 the hero
-     * starts on the page margin like the rest of the page.
-     *
-     * The floor keeps the composition on screens with room to spare. On a
-     * desktop the hero is the full screen and the availability line sits a
-     * third of the way down. The lettering and everything under it are pushed
-     * to the bottom, and the space between the two is what gives way first on
-     * a short screen. Below that it holds a gap and the hero gets taller
-     * instead.
-     *
-     * `overflow-x: clip` is what lets the lettering run past the right edge
-     * without the page gaining a sideways scrollbar. Clip rather than hidden,
-     * because hidden would make this a scroll container and quietly break
-     * sticky positioning inside it later.
-     */
-  }
-  <section
-    class="intro-follows relative flex min-h-[max(min(72vh,640px),560px)] flex-col overflow-x-clip pt-10 pb-8 lg:min-h-svh lg:pt-[33svh] lg:pb-9"
-  >
+  {/*
+   * The hero. In five seconds it has to give the name, the role, that I am
+   * looking, and where the CV is.
+   *
+   * Everything in it is in normal flow, one block under another on the 20%
+   * axis, and the hero grows to hold them. It used to place each piece at a
+   * share of its own height, which held for a name and one line and could
+   * not hold for four blocks: on a phone they would have landed on each
+   * other rather than pushed the hero taller.
+   *
+   * The axis holds from 768 up. On a phone a fifth of the width is 78px of
+   * empty column that nothing after the statement uses, since every section
+   * from "What I do" on starts at the page margin, and it squeezed the
+   * badge, the line and the pills into what was left. Below 768 the hero
+   * starts on the page margin like the rest of the page.
+   *
+   * The floor keeps the composition on screens with room to spare. On a
+   * desktop the hero is the full screen and the availability line sits a
+   * third of the way down. The lettering and everything under it are pushed
+   * to the bottom, and the space between the two is what gives way first on
+   * a short screen. Below that it holds a gap and the hero gets taller
+   * instead.
+   *
+   * `overflow-x: clip` is what lets the lettering run past the right edge
+   * without the page gaining a sideways scrollbar. Clip rather than hidden,
+   * because hidden would make this a scroll container and quietly break
+   * sticky positioning inside it later.
+   */}
+  <section class="intro-follows relative flex min-h-[max(min(72vh,640px),560px)] flex-col overflow-x-clip pt-10 pb-8 lg:min-h-svh lg:pt-[33svh] lg:pb-9">
     {/* The lettering is decorative, so the real heading is text. */}
     <h1 class="sr-only">{t("site.title")}</h1>
 
-    {
-      /*
-       * A badge rather than a bare line, so it reads as a status: the words in
-       * an outlined pill that gives off a pulse of lime light, the way a live
-       * indicator does. Hovering fills the inner field with lime. The pulse
-       * alone is enough at rest; a lime field on top of it was too heavy.
-       * Lime as a field under ink, 12:1, which is how lime is allowed near
-       * text at all.
-       *
-       * The corners are concentric: the field takes the panel radius and the
-       * outline that plus the gap between them, so on one line both read as
-       * pills and, where a phone wraps the words, both soften into the same
-       * rounded box rather than a stretched capsule.
-       *
-       * On a phone the words are in sentence case at the interface size. In
-       * 13px capitals they ran to three lines, four in Indonesian, and read as
-       * a notice box rather than a status. "full-stack" is joined by a
-       * non-breaking hyphen in the dictionary, so it never ends a line.
-       *
-       * The entrance sits on a wrapper because the pulse is an animation too,
-       * and two on one element would replace each other. It is not a link,
-       * so the fill is all hovering does.
-       */
-    }
+    {/*
+     * A badge rather than a bare line, so it reads as a status: the words in
+     * an outlined pill that gives off a pulse of lime light, the way a live
+     * indicator does. Hovering fills the inner field with lime. The pulse
+     * alone is enough at rest; a lime field on top of it was too heavy.
+     * Lime as a field under ink, 12:1, which is how lime is allowed near
+     * text at all.
+     *
+     * The corners are concentric: the field takes the panel radius and the
+     * outline that plus the gap between them, so on one line both read as
+     * pills and, where a phone wraps the words, both soften into the same
+     * rounded box rather than a stretched capsule.
+     *
+     * On a phone the words are in sentence case at the interface size. In
+     * 13px capitals they ran to three lines, four in Indonesian, and read as
+     * a notice box rather than a status. "full-stack" is joined by a
+     * non-breaking hyphen in the dictionary, so it never ends a line.
+     *
+     * The entrance sits on a wrapper because the pulse is an animation too,
+     * and two on one element would replace each other. It is not a link,
+     * so the fill is all hovering does.
+     */}
     <div
       class="hero-enter pe-page-margin ms-page-margin mb-8 flex md:ms-[20%]"
       style="--enter-step: 1"
     >
-      <p
-        class="availability-glow group/availability border-rule bg-paper m-0 rounded-[calc(var(--radius-panel)+var(--spacing-1))] border p-1"
-      >
-        <span
-          class="text-label font-label text-ink rounded-panel duration-mid ease-state group-hover/availability:bg-accent-field max-md:text-ui max-md:font-body block px-4 py-2 uppercase transition-colors motion-reduce:transition-none max-md:normal-case"
-        >
+      <p class="availability-glow group/availability border-rule bg-paper m-0 rounded-[calc(var(--radius-panel)+var(--spacing-1))] border p-1">
+        <span class="text-label font-label text-ink rounded-panel duration-mid ease-state group-hover/availability:bg-accent-field max-md:text-ui max-md:font-body block px-4 py-2 uppercase transition-colors motion-reduce:transition-none max-md:normal-case">
           {t("home.availability")}
         </span>
       </p>
@@ -156,32 +146,26 @@ const stackGroups = capabilities.map(({ entry }) => ({
 
     <Wordmark variant="hero" class="mt-auto" data-mark-hide-trigger />
 
-    {
-      /*
-       * The line under the lettering, which types out its own markup and then
-       * becomes the sentence. Both states share one box sized to the taller,
-       * so the calls to action under it never move as it swaps.
-       */
-    }
+    {/*
+     * The line under the lettering, which types out its own markup and then
+     * becomes the sentence. Both states share one box sized to the taller,
+     * so the calls to action under it never move as it swaps.
+     */}
     <HeroStandfirst
       lang={lang}
       class="hero-enter pe-page-margin ms-page-margin mt-5 md:ms-[20%]"
       style="--enter-step: 2"
     />
 
-    {
-      /*
-       * The two things somebody hiring wants to do next, on the same axis.
-       * Stacked and full width on a phone, where a row of two would not fit.
-       *
-       * The CV says what it is and how big under the pill rather than inside
-       * it: in one pill the two do not fit a phone's axis, and the footer
-       * already says it this way. The line starts where the pill's words do.
-       */
-    }
-    <div
-      class="pe-page-margin ms-page-margin mt-6 flex flex-col gap-3 md:ms-[20%] md:flex-row md:items-start"
-    >
+    {/*
+     * The two things somebody hiring wants to do next, on the same axis.
+     * Stacked and full width on a phone, where a row of two would not fit.
+     *
+     * The CV says what it is and how big under the pill rather than inside
+     * it: in one pill the two do not fit a phone's axis, and the footer
+     * already says it this way. The line starts where the pill's words do.
+     */}
+    <div class="pe-page-margin ms-page-margin mt-6 flex flex-col gap-3 md:ms-[20%] md:flex-row md:items-start">
       <div class="hero-enter flex flex-col gap-2" style="--enter-step: 3">
         <Pill
           tone="dark"
@@ -195,12 +179,10 @@ const stackGroups = capabilities.map(({ entry }) => ({
           <Icon slot="circle" name="arrowRight" class="size-4 rotate-90" />
         </Pill>
         <span class="text-micro text-ink-muted ps-7 uppercase">
-          {
-            t("cv.detail", {
-              format: siteConfig.cv.format,
-              size: siteConfig.cv.size,
-            })
-          }
+          {t("cv.detail", {
+            format: siteConfig.cv.format,
+            size: siteConfig.cv.size,
+          })}
         </span>
       </div>
 
@@ -215,28 +197,26 @@ const stackGroups = capabilities.map(({ entry }) => ({
       </div>
     </div>
 
-    {
-      /*
-       * Deliberately outside the 20% alignment, so it reads as chrome, and on
-       * the opposite side from the lettering's crop so the two corners are not
-       * both busy.
-       *
-       * Two elements because two animations want the same property. The inner
-       * one arrives with the standfirst and then stops; the outer one fades the
-       * whole thing out as you scroll, so the cue is gone by the time you are
-       * reading the sentence it was pointing at. A cue that is still telling
-       * you to scroll while you are scrolling is furniture.
-       *
-       * Muted ink, which is 5.1:1 on the white hero. It was the black footer's
-       * muted grey at 60%, about 1.6:1 here, and so faint it was easier to miss
-       * than to read.
-       *
-       * Not on a phone. Below 768 the descriptor wraps and the calls to action
-       * stack the full width of the axis, so the hero's lower half is already
-       * full. A phone hero is short and a phone is scrolled by habit anyway,
-       * so the cue has nothing to add there.
-       */
-    }
+    {/*
+     * Deliberately outside the 20% alignment, so it reads as chrome, and on
+     * the opposite side from the lettering's crop so the two corners are not
+     * both busy.
+     *
+     * Two elements because two animations want the same property. The inner
+     * one arrives with the standfirst and then stops; the outer one fades the
+     * whole thing out as you scroll, so the cue is gone by the time you are
+     * reading the sentence it was pointing at. A cue that is still telling
+     * you to scroll while you are scrolling is furniture.
+     *
+     * Muted ink, which is 5.1:1 on the white hero. It was the black footer's
+     * muted grey at 60%, about 1.6:1 here, and so faint it was easier to miss
+     * than to read.
+     *
+     * Not on a phone. Below 768 the descriptor wraps and the calls to action
+     * stack the full width of the axis, so the hero's lower half is already
+     * full. A phone hero is short and a phone is scrolled by habit anyway,
+     * so the cue has nothing to add there.
+     */}
     <div class="absolute right-0 bottom-5 max-md:hidden" data-scroll-cue>
       <p
         class="text-label font-label text-ink-muted px-page-margin hero-enter m-0 flex items-center gap-2 uppercase"
@@ -248,61 +228,55 @@ const stackGroups = capabilities.map(({ entry }) => ({
     </div>
   </section>
 
-  {
-    /*
-     * One sentence at display size, and nothing else in the section. It is
-     * the first thing after the name and the only claim the page makes
-     * directly, so the space either side is generous: it is what stops it
-     * reading as a paragraph between two others. It used to have the most on
-     * the site, 192px each side, and with the next section's the first
-     * project sat nearly three screens down. On a phone it takes 64, the
-     * same as every other section there: at 128 the gap after it was a
-     * quarter of the screen with nothing in it.
-     *
-     * It starts on the hero's 20% line rather than centred, or on the page
-     * margin on a phone, where the hero does too. It was the only centred
-     * block on the site, and sharing the line ties it to the name above it. That line is a fifth of the window, not of the reading
-     * column, so the section is a plain one rather than a `Section`, whose
-     * centred column would put the line somewhere else on every width.
-     *
-     * Line-height 1.05 rather than the display size's 0.95: over three lines
-     * that nearly touched the ascenders of one line to the descenders of the
-     * line above.
-     *
-     * Each word rises out of its own mask as the block comes into view, a
-     * fraction behind the one before it. Lines lower down enter later, so the
-     * sentence assembles roughly line by line without anything having to know
-     * where the lines fall.
-     *
-     * Both the mask and the movement live inside the guarded rule in
-     * global.css. Where scroll-driven animation is missing, or where less
-     * motion has been asked for, the words are neither clipped nor moved and
-     * the sentence is simply there.
-     */
-  }
+  {/*
+   * One sentence at display size, and nothing else in the section. It is
+   * the first thing after the name and the only claim the page makes
+   * directly, so the space either side is generous: it is what stops it
+   * reading as a paragraph between two others. It used to have the most on
+   * the site, 192px each side, and with the next section's the first
+   * project sat nearly three screens down. On a phone it takes 64, the
+   * same as every other section there: at 128 the gap after it was a
+   * quarter of the screen with nothing in it.
+   *
+   * It starts on the hero's 20% line rather than centred, or on the page
+   * margin on a phone, where the hero does too. It was the only centred
+   * block on the site, and sharing the line ties it to the name above it. That line is a fifth of the window, not of the reading
+   * column, so the section is a plain one rather than a `Section`, whose
+   * centred column would put the line somewhere else on every width.
+   *
+   * Line-height 1.05 rather than the display size's 0.95: over three lines
+   * that nearly touched the ascenders of one line to the descenders of the
+   * line above.
+   *
+   * Each word rises out of its own mask as the block comes into view, a
+   * fraction behind the one before it. Lines lower down enter later, so the
+   * sentence assembles roughly line by line without anything having to know
+   * where the lines fall.
+   *
+   * Both the mask and the movement live inside the guarded rule in
+   * global.css. Where scroll-driven animation is missing, or where less
+   * motion has been asked for, the words are neither clipped nor moved and
+   * the sentence is simply there.
+   */}
   <section class="bg-paper text-ink py-8 md:py-10">
     <p
       class="text-display-s font-display text-ink pe-page-margin ms-page-margin m-0 max-w-[40ch] leading-[1.05] text-balance md:ms-[20%]"
       data-statement
     >
-      {
-        /*
-         * A real space between the words rather than a margin, so the sentence
-         * wraps and copies as a sentence. Spacing inline blocks by margin puts
-         * the words on somebody's clipboard with nothing between them.
-         */
-      }
-      {
-        statement.map((word, index) => (
-          <Fragment>
-            <span class="inline-block" style={`--word-step: ${index}`}>
-              <span class="inline-block wrap-break-word hyphens-manual">
-                {word}
-              </span>
-            </span>{" "}
-          </Fragment>
-        ))
-      }
+      {/*
+       * A real space between the words rather than a margin, so the sentence
+       * wraps and copies as a sentence. Spacing inline blocks by margin puts
+       * the words on somebody's clipboard with nothing between them.
+       */}
+      {statement.map((word, index) => (
+        <Fragment>
+          <span class="inline-block" style={`--word-step: ${index}`}>
+            <span class="inline-block wrap-break-word hyphens-manual">
+              {word}
+            </span>
+          </span>{" "}
+        </Fragment>
+      ))}
     </p>
   </section>
 
@@ -320,23 +294,21 @@ const stackGroups = capabilities.map(({ entry }) => ({
       description={t("home.workDescription")}
     />
     <div class="mt-7">
-      {
-        featured.map(({ entry }, index) => (
-          <ProjectRow
-            href={localizePath(`/work/${projectSlug(entry)}`, lang)}
-            slug={projectSlug(entry)}
-            step={index}
-            title={entry.data.title}
-            role={entry.data.role}
-            stack={entry.data.stack}
-            summary={entry.data.summary}
-            figures={entry.data.outcome.figures}
-            cta={t("project.readCaseStudy")}
-            screenshot={entry.data.screenshots[0]}
-            flip={index % 2 === 1}
-          />
-        ))
-      }
+      {featured.map(({ entry }, index) => (
+        <ProjectRow
+          href={localizePath(`/work/${projectSlug(entry)}`, lang)}
+          slug={projectSlug(entry)}
+          step={index}
+          title={entry.data.title}
+          role={entry.data.role}
+          stack={entry.data.stack}
+          summary={entry.data.summary}
+          figures={entry.data.outcome.figures}
+          cta={t("project.readCaseStudy")}
+          screenshot={entry.data.screenshots[0]}
+          flip={index % 2 === 1}
+        />
+      ))}
     </div>
     <a
       href={localizePath("/work", lang)}
@@ -352,24 +324,22 @@ const stackGroups = capabilities.map(({ entry }) => ({
       description={t("home.experienceDescription")}
     />
     <ol class="m-0 mt-7 list-none p-0">
-      {
-        roles.map(({ entry }, index) => (
-          <TimelineRow
-            {lang}
-            step={index}
-            steps={roles.length}
-            period={{
-              start: entry.data.start,
-              end: entry.data.end,
-              ongoing: entry.data.ongoing,
-            }}
-            kind={entry.data.kind}
-            role={entry.data.role}
-            company={entry.data.company}
-            description={entry.data.description}
-          />
-        ))
-      }
+      {roles.map(({ entry }, index) => (
+        <TimelineRow
+          {lang}
+          step={index}
+          steps={roles.length}
+          period={{
+            start: entry.data.start,
+            end: entry.data.end,
+            ongoing: entry.data.ongoing,
+          }}
+          kind={entry.data.kind}
+          role={entry.data.role}
+          company={entry.data.company}
+          description={entry.data.description}
+        />
+      ))}
     </ol>
     <a
       href={localizePath("/about", lang)}
@@ -379,13 +349,11 @@ const stackGroups = capabilities.map(({ entry }) => ({
     </a>
   </Section>
 
-  {
-    /*
-     * The one lime field on the page, and the last band before the footer's
-     * black one. That is where the page stops describing and starts asking, so
-     * the colour is a signal rather than decoration.
-     */
-  }
+  {/*
+   * The one lime field on the page, and the last band before the footer's
+   * black one. That is where the page stops describing and starts asking, so
+   * the colour is a signal rather than decoration.
+   */}
   <Section field="accent" space="md">
     <SectionHeader
       label={t("home.writingLabel")}

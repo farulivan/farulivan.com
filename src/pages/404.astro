@@ -18,15 +18,13 @@ import BaseLayout from "@/layouts/BaseLayout.astro"
 const t = useTranslations(DEFAULT_LOCALE)
 ---
 
-{
-  /*
-   * There is no Indonesian copy of this page, so nothing may point at one.
-   * The language switch goes to the Indonesian home page instead, where a
-   * reader who wanted the other language can carry on, and the head lists
-   * this page in English only. Both used to name /id/404, an address that
-   * itself answers with this page.
-   */
-}
+{/*
+ * There is no Indonesian copy of this page, so nothing may point at one.
+ * The language switch goes to the Indonesian home page instead, where a
+ * reader who wanted the other language can carry on, and the head lists
+ * this page in English only. Both used to name /id/404, an address that
+ * itself answers with this page.
+ */}
 <BaseLayout
   lang={DEFAULT_LOCALE}
   path="/404"
@@ -36,36 +34,30 @@ const t = useTranslations(DEFAULT_LOCALE)
   description={t("notFound.description")}
 >
   <Section space="lg">
-    <h1
-      class="text-display-l font-display text-ink descender-room m-0 wrap-break-word hyphens-manual"
-    >
+    <h1 class="text-display-l font-display text-ink descender-room m-0 wrap-break-word hyphens-manual">
       {t("notFound.title")}
     </h1>
     <p class="text-read text-section-muted max-w-measure mt-5 text-pretty">
       {t("notFound.description")}
     </p>
 
-    {
-      /*
-       * One way home per language, dark for the default and light for the
-       * other. Each is marked with its own language, so a screen reader on
-       * this English page reads the Indonesian name as Indonesian.
-       */
-    }
+    {/*
+     * One way home per language, dark for the default and light for the
+     * other. Each is marked with its own language, so a screen reader on
+     * this English page reads the Indonesian name as Indonesian.
+     */}
     <div class="mt-7 flex flex-wrap gap-3">
-      {
-        LOCALES.map((locale) => (
-          <Pill
-            href={localizePath("/", locale)}
-            label={useTranslations(locale)("notFound.home")}
-            tone={locale === DEFAULT_LOCALE ? "dark" : "light"}
-            icon="arrowRight"
-            keepLabel
-            lang={locale}
-            hreflang={locale}
-          />
-        ))
-      }
+      {LOCALES.map((locale) => (
+        <Pill
+          href={localizePath("/", locale)}
+          label={useTranslations(locale)("notFound.home")}
+          tone={locale === DEFAULT_LOCALE ? "dark" : "light"}
+          icon="arrowRight"
+          keepLabel
+          lang={locale}
+          hreflang={locale}
+        />
+      ))}
     </div>
   </Section>
 </BaseLayout>

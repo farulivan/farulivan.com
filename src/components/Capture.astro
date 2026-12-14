@@ -62,17 +62,15 @@ const phoneImage = phone
 ---
 
 <picture class={pictureClass}>
-  {
-    phone && phoneImage && (
-      <source
-        media={PHONE}
-        srcset={phoneImage.srcSet.attribute}
-        sizes="100vw"
-        type="image/webp"
-        width={phone.width}
-        height={phone.height}
-      />
-    )
-  }
+  {phone && phoneImage && (
+    <source
+      media={PHONE}
+      srcset={phoneImage.srcSet.attribute}
+      sizes="100vw"
+      type="image/webp"
+      width={phone.width}
+      height={phone.height}
+    />
+  )}
   <Image {src} {alt} {widths} {sizes} class={className} {style} />
 </picture>

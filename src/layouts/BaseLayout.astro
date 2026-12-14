@@ -86,25 +86,23 @@ const t = useTranslations(lang)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {
-      /*
-       * The SVG comes first because browsers prefer it, and here that is the
-       * point rather than a detail: it is the only one of these that can
-       * change with the reader's colour scheme.
-       *
-       * It has to, because of how the mark is built. The letter and the
-       * corners are cut out of the disc rather than painted, so a black disc
-       * on a dark tab leaves nothing to see and a white one on a light tab
-       * leaves nothing either. Neither colour works everywhere on its own.
-       * This file carries both and shows whichever matches.
-       *
-       * It holds two small pictures rather than a drawing, which is normally
-       * the wrong way round — but the sizes a favicon is drawn at are all
-       * smaller than the pictures in it, so nothing is ever scaled up. A
-       * drawing would still be better: smaller, and sharp at the larger sizes
-       * a browser uses for a bookmark.
-       */
-    }
+    {/*
+     * The SVG comes first because browsers prefer it, and here that is the
+     * point rather than a detail: it is the only one of these that can
+     * change with the reader's colour scheme.
+     *
+     * It has to, because of how the mark is built. The letter and the
+     * corners are cut out of the disc rather than painted, so a black disc
+     * on a dark tab leaves nothing to see and a white one on a light tab
+     * leaves nothing either. Neither colour works everywhere on its own.
+     * This file carries both and shows whichever matches.
+     *
+     * It holds two small pictures rather than a drawing, which is normally
+     * the wrong way round — but the sizes a favicon is drawn at are all
+     * smaller than the pictures in it, so nothing is ever scaled up. A
+     * drawing would still be better: smaller, and sharp at the larger sizes
+     * a browser uses for a bookmark.
+     */}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -114,23 +112,19 @@ const t = useTranslations(lang)
     <meta name="theme-color" content="#ffffff" />
     <meta name="generator" content={Astro.generator} />
 
-    {
-      /*
-       * Inline and blocking on purpose. Deferring this would let the page
-       * paint first, and the screen would drop over content the reader could
-       * already see.
-       */
-    }
+    {/*
+     * Inline and blocking on purpose. Deferring this would let the page
+     * paint first, and the screen would drop over content the reader could
+     * already see.
+     */}
     {intro && <script is:inline set:html={introScript} />}
 
-    {
-      /*
+    {/*
       One family sets the whole site, and the wordmark in the hero is the first
       thing painted, so this is preloaded rather than merely linked. Astro also
       emits a metric-matched fallback, which is what stops the page shifting as
       the real face arrives.
-    */
-    }
+    */}
     <Font cssVariable="--font-lexend" preload />
 
     <Seo lang={lang} path={path} {...seo} />
@@ -153,22 +147,18 @@ const t = useTranslations(lang)
 
     <Nav lang={lang} path={path} switchPath={switchPath} />
 
-    {
-      /*
-       * The bar is fixed and has no fill, so every page has to start below it
-       * or its first line slides underneath. The homepage sets this to zero:
-       * its hero is a full-height composition that the bar sits *on*, which is
-       * the one place the overlap is the intention.
-       */
-    }
+    {/*
+     * The bar is fixed and has no fill, so every page has to start below it
+     * or its first line slides underneath. The homepage sets this to zero:
+     * its hero is a full-height composition that the bar sits *on*, which is
+     * the one place the overlap is the intention.
+     */}
     <main id="main" class:list={[!flushTop && "pt-10"]}>
-      {
-        /*
-         * Where the bar's lettering gives up and slides away. The homepage
-         * marks its hero lettering instead, so that the small copy leaves as
-         * the large one arrives.
-         */
-      }
+      {/*
+       * Where the bar's lettering gives up and slides away. The homepage
+       * marks its hero lettering instead, so that the small copy leaves as
+       * the large one arrives.
+       */}
       {!flushTop && <div data-mark-hide-trigger aria-hidden="true" />}
       <slot />
     </main>

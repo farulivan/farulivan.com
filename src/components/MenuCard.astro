@@ -41,19 +41,17 @@ const links = siteConfig.menu.map((item) => ({
 }))
 ---
 
-{
-  /*
-   * The control stays on top of the card it opens. On a wide screen the card
-   * is anchored to the very top of the window, which puts it exactly where the
-   * control is — and a menu that covers its own close button, and the language
-   * switcher next to it, is a trap. Floating the controls over the card is
-   * also what makes it read as hanging off the bar rather than replacing it.
-   *
-   * The stacking is ordered against the bar, not against the page. The bar is
-   * a fixed, stacked element, so everything here is painted inside it and a
-   * large number would achieve nothing beyond what these two do.
-   */
-}
+{/*
+ * The control stays on top of the card it opens. On a wide screen the card
+ * is anchored to the very top of the window, which puts it exactly where the
+ * control is — and a menu that covers its own close button, and the language
+ * switcher next to it, is a trap. Floating the controls over the card is
+ * also what makes it read as hanging off the bar rather than replacing it.
+ *
+ * The stacking is ordered against the bar, not against the page. The bar is
+ * a fixed, stacked element, so everything here is painted inside it and a
+ * large number would achieve nothing beyond what these two do.
+ */}
 <div class="group relative z-1" data-menu>
   <Pill
     tone="dark"
@@ -66,17 +64,15 @@ const links = siteConfig.menu.map((item) => ({
     class="relative z-2"
   >
     <Fragment slot="circle">
-      {
-        /*
-         * The dots turn a quarter circle rather than being swapped for a
-         * different mark: nothing resizes and nothing is replaced, so there is
-         * no frame where the control looks like it flinched. Upright on hover,
-         * and upright while the menu is open. Keyboard focus is matched on the control itself
-         * rather than with `:focus-within`, which stays true for as long as the
-         * menu is open and would leave them contradicting the state they
-         * report.
-         */
-      }
+      {/*
+       * The dots turn a quarter circle rather than being swapped for a
+       * different mark: nothing resizes and nothing is replaced, so there is
+       * no frame where the control looks like it flinched. Upright on hover,
+       * and upright while the menu is open. Keyboard focus is matched on the control itself
+       * rather than with `:focus-within`, which stays true for as long as the
+       * menu is open and would leave them contradicting the state they
+       * report.
+       */}
       <Icon
         name="dots"
         class="duration-mid ease-state size-5 transition-transform group-hover:rotate-90 group-has-[[data-menu-trigger]:focus-visible]:rotate-90 group-data-open:rotate-90 motion-reduce:transition-none"
@@ -133,123 +129,107 @@ const links = siteConfig.menu.map((item) => ({
     data-menu-card
     inert
   >
-    {
-      /*
-       * Closed is the default, so the card is inert and parked before any
-       * script has run.
-       *
-       * It is deliberately *not* hidden with `visibility`. That is the obvious
-       * thing to reach for and it breaks the keyboard: a hidden element cannot
-       * take focus, the property still computes as hidden in the frame the
-       * menu opens in, and moving focus into the card therefore does nothing
-       * at all — silently. `inert` already does the work that mattered: while
-       * it is set, nothing inside is reachable by pointer, keyboard or screen
-       * reader, and the pointer rule above is belt and braces.
-       *
-       * The links ride in on the card rather than animating separately. They
-       * used to fade up on a stagger, which was a second entrance competing
-       * with the first, and staggering a list that is already sliding across
-       * the screen reads as lag rather than choreography.
-       */
-    }
+    {/*
+     * Closed is the default, so the card is inert and parked before any
+     * script has run.
+     *
+     * It is deliberately *not* hidden with `visibility`. That is the obvious
+     * thing to reach for and it breaks the keyboard: a hidden element cannot
+     * take focus, the property still computes as hidden in the frame the
+     * menu opens in, and moving focus into the card therefore does nothing
+     * at all — silently. `inert` already does the work that mattered: while
+     * it is set, nothing inside is reachable by pointer, keyboard or screen
+     * reader, and the pointer rule above is belt and braces.
+     *
+     * The links ride in on the card rather than animating separately. They
+     * used to fade up on a stagger, which was a second entrance competing
+     * with the first, and staggering a list that is already sliding across
+     * the screen reads as lag rather than choreography.
+     */}
     <nav aria-label={t("nav.menuLabel")}>
-      {
-        /*
-         * Weight, tracking, fill, radius and tilt are identical at every
-         * width. On a phone the links drop to the heading step, 26px, and
-         * their rows to 56px, which is still more than a finger needs, so five
-         * pages and the CV fit under the bar on a 568px screen.
-         */
-      }
+      {/*
+       * Weight, tracking, fill, radius and tilt are identical at every
+       * width. On a phone the links drop to the heading step, 26px, and
+       * their rows to 56px, which is still more than a finger needs, so five
+       * pages and the CV fit under the bar on a 568px screen.
+       */}
       <ul class="m-0 flex list-none flex-col p-0">
-        {
-          links.map((link) =>
-            link.current ? (
-              /*
-               * The page you are already on is not a link. Rendering it as one
-               * and then disabling it leaves something that invites a click,
-               * sits in the tab order, and goes nowhere. Present, readable,
-               * and clearly not going anywhere.
-               */
-              <li>
+        {links.map((link) =>
+          link.current ? (
+            /*
+             * The page you are already on is not a link. Rendering it as one
+             * and then disabling it leaves something that invites a click,
+             * sits in the tab order, and goes nowhere. Present, readable,
+             * and clearly not going anywhere.
+             */
+            <li>
+              <span
+                class="rounded-panel text-h-l md:text-display-s font-display text-ink-muted min-h-control flex cursor-default items-center justify-between px-3 py-2 leading-none tracking-[-0.055em] no-underline md:min-h-[88px] md:px-5 md:py-4"
+                aria-current="page"
+              >
+                {link.label}
+              </span>
+            </li>
+          ) : (
+            <li>
+              <a
+                class="rounded-panel text-h-l md:text-display-s font-display group/link text-ink duration-fast ease-state hover:bg-paper min-h-control flex cursor-pointer items-center justify-between px-3 py-2 leading-none tracking-[-0.055em] no-underline transition-colors focus-visible:-outline-offset-2 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100 md:min-h-[88px] md:px-5 md:py-4"
+                href={link.href}
+              >
+                <span>{link.label}</span>
+                {/*
+                 * On keyboard focus too, not hover alone — otherwise it is
+                 * information only a mouse user ever receives.
+                 */}
                 <span
-                  class="rounded-panel text-h-l md:text-display-s font-display text-ink-muted min-h-control flex cursor-default items-center justify-between px-3 py-2 leading-none tracking-[-0.055em] no-underline md:min-h-[88px] md:px-5 md:py-4"
-                  aria-current="page"
+                  class="duration-fast ease-state -translate-x-2 opacity-0 transition-[opacity,transform] group-hover/link:translate-x-0 group-hover/link:opacity-100 group-focus-visible/link:translate-x-0 group-focus-visible/link:opacity-100 motion-reduce:transition-none"
+                  aria-hidden="true"
                 >
-                  {link.label}
+                  →
                 </span>
-              </li>
-            ) : (
-              <li>
-                <a
-                  class="rounded-panel text-h-l md:text-display-s font-display group/link text-ink duration-fast ease-state hover:bg-paper min-h-control flex cursor-pointer items-center justify-between px-3 py-2 leading-none tracking-[-0.055em] no-underline transition-colors focus-visible:-outline-offset-2 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100 md:min-h-[88px] md:px-5 md:py-4"
-                  href={link.href}
-                >
-                  <span>{link.label}</span>
-                  {/*
-                   * On keyboard focus too, not hover alone — otherwise it is
-                   * information only a mouse user ever receives.
-                   */}
-                  <span
-                    class="duration-fast ease-state -translate-x-2 opacity-0 transition-[opacity,transform] group-hover/link:translate-x-0 group-hover/link:opacity-100 group-focus-visible/link:translate-x-0 group-focus-visible/link:opacity-100 motion-reduce:transition-none"
-                    aria-hidden="true"
-                  >
-                    →
-                  </span>
-                </a>
-              </li>
-            )
+              </a>
+            </li>
           )
-        }
+        )}
 
-        {
-          /*
-           * The CV, last and set apart by a rule. A recruiter opening this menu
-           * is usually looking for one of two things — the work, or the file —
-           * and the file was only ever offered at the bottom of a page they had
-           * to reach first.
-           *
-           * It is smaller than the pages above it and it is not one of them: it
-           * downloads rather than navigating, it says so, and it says what it
-           * will cost before you ask for it. The fill is the one every other
-           * control offering this file uses.
-           */
-        }
+        {/*
+         * The CV, last and set apart by a rule. A recruiter opening this menu
+         * is usually looking for one of two things — the work, or the file —
+         * and the file was only ever offered at the bottom of a page they had
+         * to reach first.
+         *
+         * It is smaller than the pages above it and it is not one of them: it
+         * downloads rather than navigating, it says so, and it says what it
+         * will cost before you ask for it. The fill is the one every other
+         * control offering this file uses.
+         */}
         <li class="border-section-rule mt-3 border-t pt-3 md:mt-4 md:pt-4">
           <a
             class="rounded-panel group/cv text-ink duration-fast ease-state min-h-tap after:duration-slow after:ease-state relative isolate flex cursor-pointer items-center justify-between gap-3 overflow-clip px-3 py-3 no-underline transition-colors after:absolute after:inset-0 after:-z-10 after:origin-bottom after:scale-y-0 after:bg-current after:transition-transform hover:after:scale-y-100 focus-visible:-outline-offset-2 active:scale-[0.99] motion-reduce:transition-none motion-reduce:after:transition-none motion-reduce:active:scale-100 md:px-5 md:py-4"
             href={siteConfig.cv.href}
             download={siteConfig.cv.filename}
           >
-            <span
-              class="group-hover/cv:text-section-field duration-slow ease-state flex flex-col gap-1 transition-colors motion-reduce:transition-none"
-            >
-              {
-                /*
-                 * Shorter on the phone's card. At the heading step the full
-                 * sentence needs about 230px, and beside the arrow the card
-                 * leaves it about 200. The arrow, the format and the size are
-                 * all still there saying what the row does, so the word
-                 * "download" is the part that can go.
-                 *
-                 * Two spans rather than one swapped string: the hidden one is
-                 * display:none, which takes it out of the accessibility tree
-                 * too, so the row is named once at every width.
-                 */
-              }
+            <span class="group-hover/cv:text-section-field duration-slow ease-state flex flex-col gap-1 transition-colors motion-reduce:transition-none">
+              {/*
+               * Shorter on the phone's card. At the heading step the full
+               * sentence needs about 230px, and beside the arrow the card
+               * leaves it about 200. The arrow, the format and the size are
+               * all still there saying what the row does, so the word
+               * "download" is the part that can go.
+               *
+               * Two spans rather than one swapped string: the hidden one is
+               * display:none, which takes it out of the accessibility tree
+               * too, so the row is named once at every width.
+               */}
               <span class="text-h-l font-display leading-none">
                 <span class="md:hidden">{t("cv.short")}</span>
                 <span class="max-md:hidden">{t("cv.download")}</span>
               </span>
-              <span
-                class="text-micro text-section-muted group-hover/cv:text-section-field duration-slow ease-state uppercase transition-colors motion-reduce:transition-none"
-              >
-                {
-                  t("cv.detail", {
-                    format: siteConfig.cv.format,
-                    size: siteConfig.cv.size,
-                  })
-                }
+              <span class="text-micro text-section-muted group-hover/cv:text-section-field duration-slow ease-state uppercase transition-colors motion-reduce:transition-none">
+                {t("cv.detail", {
+                  format: siteConfig.cv.format,
+                  size: siteConfig.cv.size,
+                })}
               </span>
             </span>
 

@@ -34,47 +34,41 @@ const { class: className } = Astro.props
 ---
 
 <div class={cn("md:gap-gutter grid gap-7 md:grid-cols-12", className)}>
-  {
-    /*
-     * `self-start` is what makes the pinning work, and leaving it out is the
-     * usual way this layout fails. A grid child is stretched to the height of
-     * its row unless told otherwise, and a block already as tall as the
-     * distance it could travel has nowhere to travel to: it sits there looking
-     * like it should stick and never does.
-     *
-     * The offset is the same one the prose headings use to clear the fixed
-     * navigation bar, so a pinned block and a jumped-to heading come to rest
-     * against the same line.
-     *
-     * Nothing in this component carries the scroll reveal. That animation
-     * moves an element with `translate`, and a translated ancestor becomes the
-     * box a sticky descendant sticks inside — so adding it here would switch
-     * the pinning off silently rather than break in any way you could see.
-     */
-  }
+  {/*
+   * `self-start` is what makes the pinning work, and leaving it out is the
+   * usual way this layout fails. A grid child is stretched to the height of
+   * its row unless told otherwise, and a block already as tall as the
+   * distance it could travel has nowhere to travel to: it sits there looking
+   * like it should stick and never does.
+   *
+   * The offset is the same one the prose headings use to clear the fixed
+   * navigation bar, so a pinned block and a jumped-to heading come to rest
+   * against the same line.
+   *
+   * Nothing in this component carries the scroll reveal. That animation
+   * moves an element with `translate`, and a translated ancestor becomes the
+   * box a sticky descendant sticks inside — so adding it here would switch
+   * the pinning off silently rather than break in any way you could see.
+   */}
   <div class="min-w-0 md:sticky md:top-10 md:col-span-4 md:self-start">
     <slot name="aside" />
   </div>
 
-  {
-    /*
-     * The column runs to the edge of the page but the prose inside it stops at
-     * the measure, pushed to the far side. Filling the column instead would
-     * put the line length back where this layout started.
-     *
-     * `w-full min-w-0` is what stops that measure becoming a floor. Pushing a
-     * grid child over with an automatic margin also stops it being stretched
-     * to its column, so it takes the width of whatever is inside it instead —
-     * and on a narrow screen the measure is wider than the column it is in.
-     * The result was a post with a code block in it dragging the whole page
-     * sideways. Asking for the full column and letting the cap bite only when
-     * there is room for it gives the same layout on a wide screen and a column
-     * that fits on a narrow one.
-     */
-  }
-  <div
-    class="max-w-measure w-full min-w-0 md:col-span-7 md:col-start-6 md:ms-auto"
-  >
+  {/*
+   * The column runs to the edge of the page but the prose inside it stops at
+   * the measure, pushed to the far side. Filling the column instead would
+   * put the line length back where this layout started.
+   *
+   * `w-full min-w-0` is what stops that measure becoming a floor. Pushing a
+   * grid child over with an automatic margin also stops it being stretched
+   * to its column, so it takes the width of whatever is inside it instead —
+   * and on a narrow screen the measure is wider than the column it is in.
+   * The result was a post with a code block in it dragging the whole page
+   * sideways. Asking for the full column and letting the cap bite only when
+   * there is room for it gives the same layout on a wide screen and a column
+   * that fits on a narrow one.
+   */}
+  <div class="max-w-measure w-full min-w-0 md:col-span-7 md:col-start-6 md:ms-auto">
     <slot />
   </div>
 </div>
